@@ -3,656 +3,472 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lyapina.studio — нейрофото и AI-видео</title>
-<meta name="description" content="AI-фотосессии, кадры одежды, афиши и ролики без студии и фотографа. Готово за 1–3 дня. Заказ в Telegram @lyapina_art.">
-<meta property="og:title" content="lyapina.studio — кадры, которые продают">
-<meta property="og:description" content="AI-фото и видео для брендов и для вас. Новогодние заказы до 20 декабря.">
+<title>Надежда Ляпина — портфолио: нейрофото, афиши, AI-видео</title>
+<meta name="description" content="Портфолио художницы Надежды Ляпиной: AI-фото одежды и товаров, афиши, ролики, иллюстрация. Готово за 1–3 дня. Заказ в Telegram @lyapina_art.">
+<meta property="og:title" content="Надежда Ляпина — lyapina.studio">
+<meta property="og:description" content="Портфолио: нейрофото, афиши, AI-видео, иллюстрация. Portfolio in Russian and English.">
 <meta property="og:image" content="https://jim-creater.github.io/lyapina-studio/img/6c87b83f.jpg">
 <meta property="og:url" content="https://jim-creater.github.io/lyapina-studio/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#5b1220">
+<meta name="theme-color" content="#12362f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oranienbaum&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* chapter colours, taken from the works themselves */
-  --oxblood:#5b1220; --night:#0f2147; --amber:#e9a23b; --forest:#16382a; --ice:#dbe8f3; --coral:#ff6a3d; --ink-dark:#16120f; --ink-light:#f6f4f1;
-  --bg:var(--oxblood); --ink:var(--ink-light); --muted:rgba(246,244,241,.72);
-  --btn:#ffcf3f; --btn-ink:#16120f;
-  --m:6vw; --gap:2vw;
-  --step-small:clamp(.8125rem,.79rem + .1vw,.875rem);
-  --step-body:clamp(1.0625rem,1.02rem + .25vw,1.25rem);
-  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
-  --step-head:clamp(2.25rem,1.3rem + 3.6vw,4.5rem);
-  --step-hero:clamp(4rem,8.4vw,8.5rem);
-  --serif:"Cormorant Garamond",Georgia,serif;
-  --sans:"Golos Text",system-ui,sans-serif;
+  --wall:#12362f; --wall-deep:#0a211d; --paper:#eeece5; --ink:#191613; --madder:#a8202b; --gilt:#c9a660;
+  --on-wall:#f1eee6; --on-wall-2:rgba(241,238,230,.7);
+  --m:clamp(18px,5vw,84px); --gap:clamp(12px,1.8vw,28px);
+  --serif:"Oranienbaum","Cormorant Garamond",Georgia,serif;
+  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:clamp(1rem,.96rem + .2vw,1.125rem);
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--oxblood);color:var(--ink);font:400 var(--step-body)/1.5 var(--sans);overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--wall);color:var(--on-wall);font:400 var(--body)/1.55 var(--sans);overflow-x:hidden}
 img,video{display:block;width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--btn);outline-offset:3px}
-::selection{background:var(--btn);color:var(--btn-ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+::selection{background:var(--gilt);color:var(--ink)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+[hidden]{display:none!important}
+html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
 
-/* chapter fields */
-.c-ox{--bg:var(--oxblood);--ink:var(--ink-light);--muted:rgba(246,244,241,.72);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#6e1a2b}
-.c-night{--bg:var(--night);--ink:var(--ink-light);--muted:rgba(246,244,241,.72);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#1a3166}
-.c-amber{--bg:var(--amber);--ink:var(--ink-dark);--muted:rgba(22,18,15,.75);--btn:var(--ink-dark);--btn-ink:var(--amber);--tile:#d68f2c}
-.c-forest{--bg:var(--forest);--ink:var(--ink-light);--muted:rgba(246,244,241,.72);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#21493a}
-.c-ice{--bg:var(--ice);--ink:var(--night);--muted:rgba(15,33,71,.75);--btn:#c8102e;--btn-ink:#fff;--tile:#c6d8e8}
-.c-coral{--bg:var(--coral);--ink:var(--ink-dark);--muted:rgba(22,18,15,.78);--btn:var(--ink-dark);--btn-ink:var(--coral);--tile:#ef5b2e}
-.c-ink{--bg:#16120f;--ink:var(--ink-light);--muted:rgba(246,244,241,.7);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#2a231e}
-.c-pine{--bg:#0f3b2e;--ink:var(--ink-light);--muted:rgba(246,244,241,.72);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#17493a}
-.c-cocoa{--bg:#3b2116;--ink:var(--ink-light);--muted:rgba(246,244,241,.72);--btn:#ffcf3f;--btn-ink:#16120f;--tile:#4a2c1f}
-.sheet{padding:0 var(--m);display:grid;gap:56px}
-.run h3{font:600 1.25rem/1.2 var(--sans);margin-bottom:16px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.tiles .fig{aspect-ratio:4/5}
-[class*="c-"]{background:var(--bg);color:var(--ink)}
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px var(--m);background:rgba(18,54,47,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wm{font-family:var(--serif);font-size:1.35rem;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:clamp(16px,2.4vw,36px);font-size:.95rem}
+.links a{text-decoration:none;color:var(--on-wall-2)}
+.links a:hover{color:var(--on-wall)}
+.top-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid rgba(241,238,230,.35);border-radius:99px;padding:2px}
+.lang button{font-size:.8rem;font-weight:500;padding:5px 11px;border-radius:99px;color:var(--on-wall-2)}
+.lang button[aria-pressed=true]{background:var(--on-wall);color:var(--wall)}
+.btn{display:inline-block;background:var(--madder);color:#fff;text-decoration:none;font-weight:500;
+  padding:.95em 1.6em;border-radius:99px;transition:background .2s}
+.btn:hover{background:#c22a36}
+.btn.sm{padding:.55em 1.1em;font-size:.9rem}
+.btn.light{background:var(--on-wall);color:var(--madder)}
+.btn.light:hover{background:#fff}
 
-h2{font:300 var(--step-head)/1 var(--serif);letter-spacing:-.01em}
-.small{font-size:var(--step-small);color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--btn);color:var(--btn-ink);text-decoration:none;font:600 1.0625rem/1 var(--sans);padding:1.1em 1.6em;min-height:52px;border-radius:999px;transition:transform .25s var(--ease),filter .2s}
-.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.btn:active{transform:scale(.97)}
-.btn .ar{transition:transform .25s var(--ease)}
-.btn:hover .ar{transform:translateX(4px)}
-.more{display:inline-block;margin-top:2.2rem;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;transition:transform .25s var(--ease)}
-.more:hover{transform:translateX(6px)}
-.fig{position:relative;overflow:hidden;background:var(--tile)}
-.fig img,.fig video{object-fit:cover;width:100%;height:100%;transition:transform 1.2s var(--ease)}
-.fig:hover img{transform:scale(1.04)}
-.r34{aspect-ratio:3/4}.r45{aspect-ratio:4/5}.r916{aspect-ratio:9/16}.r169{aspect-ratio:16/9}.r11{aspect-ratio:1}
-.label{margin-top:.7rem;max-width:34ch}
-.label b{display:block;font-weight:600;font-size:1rem}
-.label span{font-size:var(--step-small);color:var(--muted)}
-.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m)}
-.sec{padding:clamp(110px,12vw,190px) 0}
-.head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:end;margin-bottom:clamp(56px,7vw,100px)}
-.head h2{grid-column:1/7}
-.head p{grid-column:8/13;max-width:44ch}
-
-/* nav */
-.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px var(--m);font-size:15px;position:relative;z-index:3}
-.nav a{text-decoration:none}
-.nav .links{display:flex;gap:26px}
-.nav .links a:hover{color:var(--btn)}
-.nav .wm{font:400 1.5rem/1 var(--serif)}
-.nav .act{justify-self:end;background:var(--btn);color:var(--btn-ink);padding:12px 18px;border-radius:999px;font-weight:600;transition:transform .25s var(--ease)}
-.nav .act:hover{transform:translateY(-2px)}
+/* the wall label: one device for every caption */
+.lab{display:inline-block;background:var(--paper);color:var(--ink);padding:.6em .85em .65em;margin-top:14px;
+  font-size:.8125rem;line-height:1.35;max-width:30ch;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.lab b{display:block;font-weight:600}
+.lab span{color:rgba(25,22,19,.68)}
 
 /* hero */
-.hero{position:relative;overflow:hidden}
-.hero .g{grid-template-rows:auto auto auto auto;padding-bottom:clamp(64px,8vw,120px)}
-.hero .land{grid-column:10/13;grid-row:1;margin-top:1vh}
-.hero h1{grid-column:2/13;grid-row:2;font:300 var(--step-hero)/.95 var(--serif);letter-spacing:-.015em;text-transform:uppercase;margin-top:10px}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
-.hero h1 .ln span{display:inline-block}
-.hero h1 .ln:nth-child(2){padding-left:calc((100vw - 2*var(--m)) * 2/12)}
-.hero .tall{grid-column:2/6;grid-row:3/5;margin-top:24px}
-.hero .copy{grid-column:6/12;grid-row:3;padding-top:28px}
-.hero .copy p{font-size:var(--step-lead);line-height:1.4;max-width:38ch}
-.hero .copy .row{display:flex;gap:1.6rem;align-items:center;margin-top:2rem;flex-wrap:wrap}
-.hero .copy .row a.lk{font-weight:600;text-underline-offset:5px}
-.facts{grid-column:6/13;grid-row:4;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:48px;align-self:end}
-.fact{background:var(--tile);padding:22px 22px 20px}
-.fact b{display:block;font:300 clamp(2rem,3.2vw,3rem)/1 var(--serif);font-variant-numeric:tabular-nums}
-.fact span{display:block;margin-top:.5rem;font-size:1rem;color:var(--muted)}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);
+  padding:clamp(20px,4vw,56px) var(--m) clamp(40px,6vw,88px)}
+.hero h1{grid-column:1/-1;grid-row:1;z-index:2;font-size:clamp(4rem,15.5vw,15.5rem);line-height:.86;pointer-events:none;
+  padding-top:.06em}
+.hero h1>span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l2{padding-left:.42em}
+.hero h1>span>span{display:block;animation:rise 1.1s var(--ease) both}
+.hero h1 .l2>span{animation-delay:.12s}
+.hero-pic{grid-column:8/13;grid-row:1/3;z-index:1;margin-top:clamp(40px,5vw,80px);animation:hang 1.4s .35s var(--ease) both}
+.hero-pic img{aspect-ratio:5/6;object-fit:cover;object-position:50% 20%;box-shadow:0 40px 60px -30px rgba(0,0,0,.65)}
+.hero-copy{grid-column:1/7;grid-row:2;align-self:end;padding-top:clamp(24px,4vw,56px);animation:hang 1.2s .5s var(--ease) both}
+.lead{font-size:clamp(1.15rem,1rem + .75vw,1.6rem);line-height:1.4;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px}
+.where{font-size:.9rem;color:var(--on-wall-2);max-width:22em}
+.plan{grid-column:1/-1;grid-row:3;margin-top:clamp(40px,6vw,88px);border-top:1px solid rgba(201,166,96,.55)}
+.plan ol{display:grid;grid-template-columns:repeat(6,1fr)}
+.plan a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;padding:16px 12px 4px 0;text-decoration:none;height:100%}
+.pn{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--gilt);grid-row:1/3}
+.pt{font-weight:500;line-height:1.25}
+.pc{font-size:.8125rem;color:var(--on-wall-2);grid-column:2}
+.plan a:hover .pt{text-decoration:underline;text-underline-offset:4px}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes hang{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
-/* before / after */
-.ba-wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.ba-a{grid-column:1/7}
-.ba-b{grid-column:8/12;margin-top:14vh}
-.ba{position:relative;overflow:hidden;background:var(--tile);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff}
-.ba .knob{position:absolute;top:50%;left:var(--x,50%);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:#16120f;display:grid;place-items:center;font:600 1.1rem/1 var(--sans);border:2px solid #16120f}
-.ba .tag{position:absolute;bottom:14px;font:600 .875rem/1 var(--sans);background:rgba(22,18,15,.78);color:#fff;padding:8px 12px;border-radius:999px}
-.ba .tag.l{left:14px}.ba .tag.r{right:14px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba-a .ba{aspect-ratio:1045/1400}.ba-b .ba{aspect-ratio:792/1400}
+/* halls */
+.hall{padding:clamp(56px,9vw,140px) var(--m)}
+.hall.dark{background:var(--wall-deep)}
+.hall-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);margin-bottom:clamp(28px,4.5vw,64px);align-items:end}
+.hall-n{grid-column:1/-1;font-family:var(--serif);font-size:1.25rem;color:var(--gilt);margin-bottom:6px}
+.hall-head h2{grid-column:1/7;font-size:clamp(2.6rem,6.4vw,6rem);line-height:.95}
+.hall-d{grid-column:7/13;max-width:34em;color:var(--on-wall-2);padding-bottom:.4em}
+.work{min-width:0}
+.work .open{display:block;width:100%;cursor:zoom-in}
+.work img{box-shadow:0 30px 44px -26px rgba(0,0,0,.6);transition:transform .5s var(--ease)}
+.work .open:hover img{transform:translateY(-4px)}
 
-/* fashion */
-.fash{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.fash .f1{grid-column:1/6}
-.fash .f2{grid-column:7/10;margin-top:18vh}
-.fash .f3{grid-column:10/13;margin-top:6vh}
-.fash .f4{grid-column:2/5;margin-top:10vh}
-.fash .f5{grid-column:6/12;margin-top:4vh}
-.fash .remark{grid-column:7/12;margin-top:10vh;font:300 clamp(1.5rem,2.2vw,2.25rem)/1.2 var(--serif);max-width:26ch}
-
-/* winter */
-.win{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.win .w1{grid-column:1/4}
-.win .w2{grid-column:4/7;margin-top:10vh}
-.win .w3{grid-column:7/10;margin-top:4vh}
-.win .offer{grid-column:10/13;margin-top:16vh}
-.offer .what{font:300 clamp(1.75rem,2.4vw,2.5rem)/1.05 var(--serif)}
-.offer .price{font:300 clamp(2.75rem,4.6vw,4.5rem)/1 var(--serif);margin-top:1rem;font-variant-numeric:tabular-nums}
-.offer .note{margin-top:.8rem;max-width:32ch;color:var(--muted);font-size:1rem}
-.offer .btn{margin-top:1.6rem}
-.deadline{display:inline-block;margin-top:1.2rem;background:var(--btn);color:var(--btn-ink);font:600 .9375rem/1 var(--sans);padding:10px 14px;border-radius:999px}
+/* fashion: salon hang */
+.salon{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:clamp(28px,5vw,80px);align-items:start}
+.s1{grid-column:1/6}.s2{grid-column:7/10;margin-top:18%}.s3{grid-column:10/13}
+.s4{grid-column:3/6}.s5{grid-column:7/12;margin-top:-12%}
+.s5 img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 
 /* posters */
-.post{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.post .p1{grid-column:1/5}
-.post .p2{grid-column:5/9;margin-top:12vh}
-.post .p3{grid-column:9/13;margin-top:4vh}
-.post .p4{grid-column:2/6;margin-top:8vh}
-.post .p5{grid-column:7/12;margin-top:14vh}
+.ba-row{display:flex;gap:var(--gap);align-items:flex-start;margin-bottom:clamp(40px,6vw,88px);max-width:1100px}
+.ba-item{min-width:0}
+.ba{position:relative;aspect-ratio:var(--r);overflow:hidden;box-shadow:0 30px 44px -26px rgba(0,0,0,.6);touch-action:pan-y}
+.ba img{position:absolute;inset:0;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--paper)}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--paper);
+  box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.ba .tag{position:absolute;bottom:10px;background:var(--paper);color:var(--ink);font-size:.75rem;padding:.25em .6em}
+.ba .tag.l{left:10px}.ba .tag.r{right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-note{flex:500 1 0;align-self:center;color:var(--on-wall-2);padding-left:clamp(0px,2vw,32px);font-size:.95rem;max-width:22em}
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);align-items:end}
+.row6{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
 
-/* video wall */
-.vids{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.vids .v1{grid-column:1/4}
-.vids .v2{grid-column:5/13;margin-top:6vh}
-.vids .v3{grid-column:2/5;margin-top:6vh}
-.vids .v4{grid-column:6/9;margin-top:16vh}
-.vids .v5{grid-column:10/13;margin-top:2vh}
+/* product */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{padding:.55em 1.1em;border:1px solid rgba(241,238,230,.35);border-radius:99px;font-size:.95rem;color:var(--on-wall-2)}
+.tab[aria-selected=true]{background:var(--on-wall);color:var(--wall);border-color:var(--on-wall)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42vw,210px),1fr));gap:var(--gap)}
+.tiles .work img{box-shadow:0 18px 30px -20px rgba(0,0,0,.6)}
 
-/* smm */
-.smm{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.smm .a{grid-column:1/6}
-.smm .b{grid-column:7/10;margin-top:14vh}
-.smm .c{grid-column:10/13}
-.smm .d{grid-column:3/7;margin-top:8vh}
-.smm .e{grid-column:8/12;margin-top:16vh}
+/* video: a strip of film */
+.film{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;margin:0 calc(var(--m)*-1);padding-inline:var(--m);scroll-padding-inline:var(--m);
+  scrollbar-width:thin;scrollbar-color:rgba(241,238,230,.3) transparent}
+.reel{flex:0 0 auto;scroll-snap-align:start;min-width:0}
+.reel video{height:clamp(320px,62vh,620px);width:auto;aspect-ratio:var(--r);background:#000;object-fit:cover}
+.film-nav{display:flex;gap:8px;margin-top:12px}
+.film-nav button{width:46px;height:46px;border:1px solid rgba(241,238,230,.35);border-radius:50%;font-size:1.1rem}
+.film-nav button:hover{background:var(--on-wall);color:var(--wall-deep)}
 
-/* illustration */
-.ill{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.ill>div{grid-column:span 4}
-.ill .i2{margin-top:10vh}.ill .i4{margin-top:6vh}.ill .i5{margin-top:14vh}.ill .i6{margin-top:2vh}
-.ill>div:nth-child(n+4){margin-top:8vh}
-.ill .i5{margin-top:16vh}
-
-/* picker */
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:2rem}
-.chip{font:600 1rem/1 var(--sans);color:var(--ink);background:var(--tile);border:0;border-radius:999px;padding:.95em 1.35em;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
-.chip:hover{transform:translateY(-2px)}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
-.result{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);margin-top:3rem;align-items:start}
-.result .thumbs{grid-column:1/8;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.result .thumbs .fig{aspect-ratio:3/4}
-.result .offer{grid-column:9/13}
-.result.swap .thumbs .fig,.result.swap .offer{animation:rise .6s var(--ease) both}
-.result.swap .thumbs .fig:nth-child(2){animation-delay:.06s}
-.result.swap .thumbs .fig:nth-child(3){animation-delay:.12s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-/* pricing */
-.menu{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m)}
-.menu .lh{grid-column:1/4}
-.menu .lh p{margin-top:1.2rem;max-width:26ch}
-.menu .cols{grid-column:5/13;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
-.grp h3{font:600 1.375rem/1.2 var(--sans);margin:48px 0 18px}
-.cols>div>.grp:first-child h3{margin-top:0}
-.it{margin-bottom:22px}
-.it .r{display:flex;justify-content:space-between;gap:1rem;font-size:1.1875rem;font-variant-numeric:tabular-nums;font-weight:500}
-.it .r span:last-child{white-space:nowrap}
-.it p{font-size:1rem;color:var(--muted);max-width:36ch}
-.steps{grid-column:5/13;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);list-style:none}
-.steps li{background:var(--tile);padding:22px 20px;font-size:1rem}
-.steps li b{font-weight:600}
-
-/* faq */
-.faq{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m)}
-.faq h2{grid-column:1/5}
-.faq .qs{grid-column:6/13}
-.faq details{background:var(--tile);margin-bottom:10px;transition:background .2s}
-.faq summary{list-style:none;cursor:pointer;padding:22px 24px;font:500 1.1875rem/1.35 var(--sans);display:flex;justify-content:space-between;gap:1rem}
+/* paper sections */
+.paper{background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,140px) var(--m)}
+.paper .hall-d{color:rgba(25,22,19,.7)}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.paper h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;margin-bottom:10px}
+.list li{padding:14px 0;border-top:1px solid rgba(25,22,19,.16)}
+.list .ln{display:flex;align-items:baseline;gap:10px}
+.list .nm{font-weight:500}
+.list i{flex:1;border-bottom:1px dotted rgba(25,22,19,.4);transform:translateY(-4px);min-width:16px}
+.list .pr{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list p{font-size:.9rem;color:rgba(25,22,19,.66);margin-top:2px;max-width:34em}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:clamp(36px,5vw,64px);padding:24px 0;border-block:1px solid var(--ink)}
+.terms b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.1}
+.terms div>span:last-child{font-size:.9rem;color:rgba(25,22,19,.7)}
+.sub{margin-top:clamp(40px,6vw,80px)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);counter-reset:s;margin-top:8px}
+.steps li{counter-increment:s;border-top:1px solid rgba(25,22,19,.16);padding-top:12px;font-size:.95rem}
+.steps li::before{content:counter(s);display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--madder);margin-bottom:8px}
+.faq{max-width:52em}
+.faq details{border-top:1px solid rgba(25,22,19,.16)}
+.faq details:last-child{border-bottom:1px solid rgba(25,22,19,.16)}
+.faq summary{cursor:pointer;padding:16px 36px 16px 0;font-weight:500;list-style:none;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:300 1.75rem/1 var(--serif);transition:transform .3s var(--ease)}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:1.5rem;font-weight:400;transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 24px 24px;max-width:60ch}
-
-/* about */
-.about{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 var(--m);align-items:start}
-.about h2{grid-column:1/6}
-.about .txt{grid-column:7/12}
-.about .txt p{max-width:46ch}
-.about .txt p+p{margin-top:1.1rem}
+.faq details p{padding:0 0 18px;max-width:44em;color:rgba(25,22,19,.78)}
+.about{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);border-top:1px solid var(--ink);align-items:start}
+.about h2{grid-column:1/8;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1}
+.about-t{grid-column:8/13;display:grid;gap:1em;padding-top:.5em}
 
 /* contact */
-.contact{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:clamp(110px,12vw,180px) var(--m);align-items:center}
-.contact .st{grid-column:1/8;font:300 clamp(1.5rem,2.5vw,2.25rem)/1.15 var(--serif);max-width:24ch}
-.contact .ln{grid-column:9/13}
-.contact .ln a.tx{display:block;font-size:1.125rem;margin-top:.7rem;text-underline-offset:4px}
-.contact .ln .small{margin-top:1.2rem}
+.contact{background:var(--madder);color:#fff;padding:clamp(64px,10vw,150px) var(--m);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);align-items:end}
+.contact h2{grid-column:1/8;font-size:clamp(2.6rem,6.6vw,6.4rem);line-height:.96}
+.contact-r{grid-column:9/13}
+.soc{margin:26px 0 18px}
+.soc li{border-top:1px solid rgba(255,255,255,.3)}
+.soc a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;text-decoration:none;font-weight:500}
+.soc a span:last-child{font-weight:400;opacity:.8}
+.soc a:hover{text-decoration:underline;text-underline-offset:4px}
+.contact .where{color:rgba(255,255,255,.8)}
+.foot{background:var(--wall-deep);color:var(--on-wall-2);font-size:.85rem;padding:22px var(--m);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
 
-/* footer */
-footer{display:grid;grid-template-columns:1fr 1fr;min-height:90svh}
-footer .fig{height:100%;min-height:60svh}
-footer .right{padding:80px var(--m) 32px 4vw;display:flex;flex-direction:column}
-footer .wm{font:400 1.5rem/1 var(--serif)}
-footer nav{margin-top:40px;display:flex;flex-direction:column;gap:18px}
-footer nav a{font:300 clamp(2rem,3.4vw,3.25rem)/1 var(--serif);text-decoration:none;transition:transform .3s var(--ease),color .3s}
-footer nav:hover a{color:var(--muted)}
-footer nav a:hover{color:var(--ink);transform:translateX(12px)}
-footer .blocks{display:flex;gap:48px;margin-top:56px;font-size:15px}
-footer .blocks a{display:block;text-underline-offset:3px}
-footer .legal{margin-top:auto;padding-top:48px;font-size:13px;color:var(--muted)}
+/* lightbox */
+.lb{border:0;padding:0;background:rgba(10,33,29,.97);color:var(--on-wall);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
+.lb[open]{display:grid;grid-template-columns:64px 1fr 64px;align-items:center}
+.lb::backdrop{background:rgba(10,33,29,.9)}
+.lb figure{grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100dvh;padding:56px 0 20px;min-width:0}
+.lb img{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 160px);object-fit:contain;box-shadow:0 40px 60px -30px #000}
+.lb .lab{max-width:44ch}
+.lb button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(241,238,230,.35);font-size:1.2rem;justify-self:center}
+.lb button:hover{background:var(--on-wall);color:var(--wall-deep)}
+.lb-x{position:absolute;top:12px;right:12px;font-size:1.6rem!important;line-height:1}
 
-/* sticky phone bar */
-.bar{display:none}
-
-/* entrance */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-.js .hero h1 .ln span{transform:translateY(105%);transition:transform .9s var(--ease)}
-.js .hero h1 .ln:nth-child(2) span{transition-delay:.11s}
-.js.loaded .hero h1 .ln span{transform:none}
-.js .hero .copy,.js .hero .facts{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) .5s,transform .8s var(--ease) .5s}
-.js .hero .facts{transition-delay:.7s}
-.js.loaded .hero .copy,.js.loaded .hero .facts{opacity:1;transform:none}
-.drift{animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-2%)}}
+@media (max-width:1000px){
+  .links{display:none}
+  .row6{grid-template-columns:repeat(3,1fr)}
+  .plan ol{grid-template-columns:repeat(3,1fr)}
+  .hall-head h2{grid-column:1/-1}.hall-d{grid-column:1/-1;margin-top:14px}
+  .about h2,.about-t,.contact h2,.contact-r{grid-column:1/-1}
+  .contact-r{margin-top:36px;max-width:420px}
+}
+@media (max-width:760px){
+  .wm{font-size:1.15rem}
+  .top{padding-block:10px;gap:8px}
+  .top-r{gap:8px}
+  .hero h1{font-size:21.5vw}
+  .hero h1 .l2{padding-left:0}
+  .hero-pic{grid-column:3/13;grid-row:2;margin-top:-7vw}
+  .hero-copy{grid-column:1/-1;grid-row:3}
+  .plan{grid-row:4}
+  .plan ol{grid-template-columns:1fr 1fr}
+  .salon{row-gap:28px}
+  .s1{grid-column:1/-1}.s2{grid-column:1/7;margin-top:0}.s3{grid-column:7/13;margin-top:18%}
+  .s4{grid-column:1/6;margin-top:10%}.s5{grid-column:6/13;margin-top:0}
+  .ba-row{flex-wrap:wrap}
+  .ba-item{flex:1 1 100%!important;max-width:86%}
+  .ba-item:nth-child(2){margin-left:auto;max-width:66%}
+  .ba-note{flex:1 1 100%;padding:0;order:-1;max-width:none}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--m)*-1);padding:0 var(--m) 18px;scroll-padding-inline:var(--m);align-items:flex-end}
+  .strip .work{flex:0 0 62vw;scroll-snap-align:start}
+  .row6{grid-template-columns:1fr 1fr}
+  .reel video{height:min(58vh,440px)}
+  .price{grid-template-columns:1fr}
+  .terms{grid-template-columns:1fr;gap:18px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:24px}
+  .lb[open]{grid-template-columns:1fr}
+  .lb figure{grid-column:1;padding:56px 14px 84px}
+  .lb img{max-height:calc(100dvh - 240px)}
+  .lb-p,.lb-n{position:absolute;bottom:18px}
+  .lb-p{left:calc(50% - 56px)}.lb-n{left:calc(50% + 10px)}
+}
 @media (prefers-reduced-motion:reduce){
-  .js .rv,.js .hero .copy,.js .hero .facts{opacity:1;transform:none;transition:none}
-  .js .hero h1 .ln span{transform:none;transition:none}
-  .drift,.result.swap .thumbs .fig,.result.swap .offer{animation:none}
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-/* phone + tablet */
-@media (max-width:900px){
-  :root{--m:20px;--gap:12px}
-  .nav{grid-template-columns:auto 1fr;padding:14px var(--m)}
-  .nav .links{display:none}
-  .nav .wm{justify-self:start}
-  .nav .act{padding:12px 16px}
-  .hero .g{display:block;padding-bottom:64px}
-  .hero .land{width:50%;margin-left:auto}
-  .hero h1{font-size:11.5vw;margin-top:16px}
-  .hero h1 .ln:nth-child(2){padding-left:7vw}
-  .hero .tall{width:62%;margin-top:20px}
-  .hero .copy{padding-top:24px}
-  .hero .copy p{font-size:1.125rem}
-  .facts{margin-top:32px}
-  .fact{padding:16px}
-  .head{display:block}
-  .head p{margin-top:1rem}
-  .ba-wrap,.fash,.win,.post,.vids,.smm,.ill,.menu,.about,.contact,.result,.faq{display:block}
-  .ba-b{width:78%;margin:48px 0 0 auto!important}
-  .fash>div,.post>div,.vids>div,.smm>div,.ill>div{margin-top:52px!important}
-  .fash>div:first-child,.post>div:first-child,.vids>div:first-child,.smm>div:first-child,.ill>div:first-child{margin-top:0!important}
-  .fash .f2,.fash .f4{width:66%;margin-left:auto}
-  .fash .f3{width:78%}
-  .fash .remark{margin-top:52px}
-  .win{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .win .w1,.win .w2,.win .w3{margin-top:0}
-  .win .w1{grid-column:1}.win .w2{grid-column:2}.win .w3{grid-column:1}
-  .win .w2{margin-top:40px}
-  .win .w3{grid-column:1/2}
-  .win .offer{grid-column:1/3;grid-row:1;margin:0 0 40px}
-  .post .p2,.post .p4{width:72%;margin-left:auto}
-  .post .p3,.post .p5{width:84%}
-  .vids .v1,.vids .v3,.vids .v4,.vids .v5{width:64%}
-  .vids .v3,.vids .v5{margin-left:auto}
-  .smm .b,.smm .c{width:66%;margin-left:auto}
-  .smm .d{width:76%}
-  .ill>div{width:72%}
-  .ill>div:nth-child(even){margin-left:auto}
-  .result .thumbs{gap:8px}
-  .tiles{grid-template-columns:repeat(2,1fr);gap:8px}
-  .sheet{gap:40px}
-  .result .offer{margin-top:28px}
-  .menu .cols{display:block;margin-top:40px}
-  .grp h3{font-size:1.25rem;margin-top:40px}
-  .it .r{font-size:1.0625rem}
-  .steps{grid-template-columns:1fr 1fr;margin-top:40px}
-  .faq .qs{margin-top:32px}
-  .faq summary{font-size:1.0625rem;padding:18px}
-  .faq details p{padding:0 18px 18px}
-  .about .txt{margin-top:24px}
-  .contact .ln{margin-top:32px}
-  footer{display:block}
-  footer .fig{height:50svh}
-  footer .right{padding:48px var(--m) 32px}
-  footer nav a{font-size:8vw}
-  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#16120f;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center;transform:translateY(110%);transition:transform .4s var(--ease)}
-  .bar.on{transform:none}
-  .bar span{flex:1;font-size:.875rem;color:rgba(246,244,241,.8);line-height:1.25}
-  .bar a{background:#ffcf3f;color:#16120f;text-decoration:none;font-weight:600;padding:14px 18px;border-radius:999px;font-size:1rem}
-}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<header class="top">
+  <a class="wm" href="#top">lyapina.studio</a>
+  <nav class="links" aria-label="Разделы" data-en-aria="Sections">
+    <a href="#fashion" data-en="Works">Работы</a><a href="#price" data-en="Prices">Цены</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a>
+  </nav>
+  <div class="top-r">
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn sm" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%3A%20" data-en-href="https://t.me/lyapina_art?text=Hello%21%20I%27d%20like%20to%20discuss%20a%20project%3A%20" data-en="Message me">Написать</a>
+  </div>
+</header>
 
-<div class="hero c-ox" id="top">
-  <header class="nav">
-    <nav class="links" aria-label="Разделы"><a href="#product">Предметка</a><a href="#work">Одежда</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
-    <a class="wm" href="#top">lyapina.studio</a>
-    <a class="act" href="https://t.me/lyapina_art">Написать</a>
+<main id="top">
+<section class="hero">
+  <h1><span class="l1"><span data-en="Nadezhda">Надежда</span></span><span class="l2"><span data-en="Lyapina">Ляпина</span></span></h1>
+  <figure class="hero-pic">
+    <img src="img/6c87b83f.jpg" width="896" height="1200" alt="Модель с красным каре в объёмном бордовом свитере ручной вязки" data-en-alt="Model with a red bob in a chunky hand-knitted burgundy sweater">
+    <figcaption class="lab"><b data-en="Volume">Объём</b><span data-en="AI photography, lookbook cover">Нейрофото, обложка лукбука</span></figcaption>
+  </figure>
+  <div class="hero-copy">
+    <p class="lead" data-en="Artist. I make AI photography for fashion and products, posters, AI video and illustration. Composition, light and colour are set by hand.">Художница. Делаю нейрофото одежды и товаров, афиши, AI-видео и иллюстрацию. Композицию, свет и цвет ставлю сама.</p>
+    <div class="cta">
+      <a class="btn" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%3A%20" data-en-href="https://t.me/lyapina_art?text=Hello%21%20I%27d%20like%20to%20discuss%20a%20project%3A%20" data-en="Discuss a project">Обсудить задачу</a>
+      <p class="where" data-en="Moscow and online. I work in Russian and English.">Москва и онлайн. Работаю на русском и английском.</p>
+    </div>
+  </div>
+  <nav class="plan" aria-label="План экспозиции" data-en-aria="Exhibition plan"><ol><li><a href="#fashion"><span class="pn">1</span><span class="pt" data-en="Fashion">Одежда</span><span class="pc" data-en="5 works">5 работ</span></a></li><li><a href="#posters"><span class="pn">2</span><span class="pt" data-en="Posters and film">Афиши и кино</span><span class="pc" data-en="7 works">7 работ</span></a></li><li><a href="#product"><span class="pn">3</span><span class="pt" data-en="Product imagery">Предметная съёмка</span><span class="pc" data-en="39 works">39 работ</span></a></li><li><a href="#video"><span class="pn">4</span><span class="pt" data-en="AI video">AI-видео</span><span class="pc" data-en="7 works">7 работ</span></a></li><li><a href="#social"><span class="pn">5</span><span class="pt" data-en="Social media for business">Соцсети бизнеса</span><span class="pc" data-en="5 works">5 работ</span></a></li><li><a href="#illustration"><span class="pn">6</span><span class="pt" data-en="Illustration">Иллюстрация</span><span class="pc" data-en="6 works">6 работ</span></a></li></ol></nav>
+</section>
+
+<section class="hall " id="fashion">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 1">Зал 1</span></p>
+    <h2 data-en="Fashion">Одежда</h2>
+    <p class="hall-d" data-en="Designer knitwear taken to an editorial frame: light, colour, film grain, the texture of the yarn. For clothing brands, lookbooks and marketplaces.">Дизайнерский трикотаж, доведённый до журнального кадра: свет, цвет, плёночное зерно, фактура пряжи. Для брендов одежды, лукбуков и маркетплейсов.</p>
   </header>
-  <div class="g">
-    <div class="fig land r169"><video class="drift" src="video/bal.mp4" poster="video/bal.jpg" muted loop playsinline autoplay preload="auto" width="960" height="540" aria-label="AI-анимация: художник пишет картину на балу"></video></div>
-    <h1><span class="ln"><span>Кадры,</span></span><span class="ln"><span>что продают</span></span></h1>
-    <div class="fig tall r34"><img src="img/6c87b83f.jpg" alt="Модель с красным каре в объёмном бордовом свитере ручной вязки" width="896" height="1200"></div>
-    <div class="copy">
-      <p>AI-фото и видео для брендов и для вас: одежда, афиши, ролики, новогодние портреты. Без студии и фотографа.</p>
-      <div class="row">
-        <a class="btn" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%3A%20">Обсудить задачу <span class="ar">→</span></a>
-        <a class="lk" href="#before">Смотреть «до и после»</a>
-      </div>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>1–3 дня</b><span>от заявки до готовых кадров</span></div>
-      <div class="fact"><b>от 1 490 ₽</b><span>новогодний AI-портрет</span></div>
-      <div class="fact"><b>1 правка</b><span>бесплатно, если что-то не так</span></div>
-      <div class="fact"><b>до 20.12</b><span>принимаю новогодние заказы</span></div>
-    </div>
+  <div class="salon"><figure class="work s1"><button class="open" type="button" aria-label="Открыть: Трикотаж, осень" data-en-aria="Open: Knitwear, autumn"><img src="img/812d3d10.jpg" width="848" height="1264" alt="Трикотаж, осень" data-en-alt="Knitwear, autumn" loading="lazy" data-t="Трикотаж, осень" data-t-en="Knitwear, autumn" data-m="Две модели, одна история" data-m-en="Two models, one story"></button><figcaption class="lab"><b data-en="Knitwear, autumn">Трикотаж, осень</b><span data-en="Two models, one story">Две модели, одна история</span></figcaption></figure><figure class="work s2"><button class="open" type="button" aria-label="Открыть: Корсет из пряжи" data-en-aria="Open: Yarn corset"><img src="img/7c98efeb.jpg" width="896" height="1200" alt="Корсет из пряжи" data-en-alt="Yarn corset" loading="lazy" data-t="Корсет из пряжи" data-t-en="Yarn corset" data-m="Обработка под печатный журнал" data-m-en="Graded for a print magazine"></button><figcaption class="lab"><b data-en="Yarn corset">Корсет из пряжи</b><span data-en="Graded for a print magazine">Обработка под печатный журнал</span></figcaption></figure><figure class="work s3"><button class="open" type="button" aria-label="Открыть: Объём" data-en-aria="Open: Volume"><img src="img/cdeba5b7.jpg" width="896" height="1200" alt="Объём" data-en-alt="Volume" loading="lazy" data-t="Объём" data-t-en="Volume" data-m="Обложка лукбука" data-m-en="Lookbook cover"></button><figcaption class="lab"><b data-en="Volume">Объём</b><span data-en="Lookbook cover">Обложка лукбука</span></figcaption></figure><figure class="work s4"><button class="open" type="button" aria-label="Открыть: Деталь" data-en-aria="Open: Detail"><img src="img/73f8f19a.jpg" width="928" height="1152" alt="Деталь" data-en-alt="Detail" loading="lazy" data-t="Деталь" data-t-en="Detail" data-m="Крупный план для карточки товара" data-m-en="Close-up for a product page"></button><figcaption class="lab"><b data-en="Detail">Деталь</b><span data-en="Close-up for a product page">Крупный план для карточки товара</span></figcaption></figure><figure class="work s5"><button class="open" type="button" aria-label="Открыть: Платье-сетка" data-en-aria="Open: Mesh dress"><img src="img/a4c07dd8.jpg" width="848" height="1264" alt="Платье-сетка" data-en-alt="Mesh dress" loading="lazy" data-t="Платье-сетка" data-t-en="Mesh dress" data-m="Полный рост, без пересвета на белом" data-m-en="Full length, whites held in check"></button><figcaption class="lab"><b data-en="Mesh dress">Платье-сетка</b><span data-en="Full length, whites held in check">Полный рост, без пересвета на белом</span></figcaption></figure></div>
+</section>
+<section class="hall " id="posters">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 2">Зал 2</span></p>
+    <h2 data-en="Posters and film">Афиши и кино</h2>
+    <p class="hall-d" data-en="Posters for series and films, lectures and events. The genre reads at a glance, and the date and address hold up even in a feed.">Постеры к сериалам и фильмам, афиши лекций и событий. Жанр читается с первого взгляда, а дата и адрес видны даже в ленте.</p>
+  </header>
+  <div class="ba-row"><div class="ba-item" style="--r:1045/1400;flex:1045 1 0">
+  <div class="ba" style="--x:50%">
+    <img src="img/before-lecture.jpg" width="1045" height="1400" alt="Исходное фото: женщина в очках и жемчуге" data-en-alt="Source photo: a woman in glasses and pearls" loading="lazy">
+    <img class="after" src="img/61c66151.jpg" width="1045" height="1400" alt="Готовая афиша лекции о пластическом гриме в кино" data-en-alt="Finished poster for a lecture on prosthetic make-up in film" loading="lazy">
+    <span class="handle" aria-hidden="true"></span>
+    <span class="tag l" data-en="Before">Было</span><span class="tag r" data-en="After">Стало</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Сравнить фото и афишу" data-en-aria="Compare the photo and the poster">
   </div>
-</div>
+  <p class="lab"><b data-en="Lecture poster">Афиша лекции</b><span data-en="From a single portrait: old Hollywood, classic movie monsters, art deco">Из одного портрета: старый Голливуд, монстры классического кино, ар-деко</span></p>
+</div><div class="ba-item" style="--r:792/1400;flex:792 1 0">
+  <div class="ba" style="--x:50%">
+    <img src="img/before-series.jpg" width="792" height="1400" alt="Исходное фото: двое актёров на зимней улице" data-en-alt="Source photo: two actors on a winter street" loading="lazy">
+    <img class="after" src="img/1ccea6b8.jpg" width="792" height="1400" alt="Постер сериала «Нерождённая 2»" data-en-alt="Poster for the series “Unborn 2”" loading="lazy">
+    <span class="handle" aria-hidden="true"></span>
+    <span class="tag l" data-en="Before">Было</span><span class="tag r" data-en="After">Стало</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Сравнить фото и афишу" data-en-aria="Compare the photo and the poster">
+  </div>
+  <p class="lab"><b data-en="“Unborn 2”">«Нерождённая 2»</b><span data-en="Series poster made from an on-set photo">Постер сериала из кадра со съёмочной площадки</span></p>
+</div><div class="ba-note"><p data-en="Drag the slider. On the left, a phone photo; on the right, what the client received. The people stay themselves, everything around them changes.">Потяните ползунок. Слева снимок с телефона, справа то, что получил заказчик. Люди остаются собой, меняется всё вокруг.</p></div></div><div class="row5 strip"><figure class="work "><button class="open" type="button" aria-label="Открыть: Ван Гог" data-en-aria="Open: Van Gogh"><img src="img/754cb013.jpg" width="792" height="1400" alt="Ван Гог" data-en-alt="Van Gogh" loading="lazy" data-t="Ван Гог" data-t-en="Van Gogh" data-m="Афиша лекции" data-m-en="Lecture poster"></button><figcaption class="lab"><b data-en="Van Gogh">Ван Гог</b><span data-en="Lecture poster">Афиша лекции</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: «Откуда корни растут»" data-en-aria="Open: “Where the Roots Grow”"><img src="img/4e369d69.jpg" width="792" height="1400" alt="«Откуда корни растут»" data-en-alt="“Where the Roots Grow”" loading="lazy" data-t="«Откуда корни растут»" data-t-en="“Where the Roots Grow”" data-m="Постер документального проекта" data-m-en="Documentary poster"></button><figcaption class="lab"><b data-en="“Where the Roots Grow”">«Откуда корни растут»</b><span data-en="Documentary poster">Постер документального проекта</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Современное искусство" data-en-aria="Open: Contemporary art"><img src="img/d4b6b27b.jpg" width="792" height="1400" alt="Современное искусство" data-en-alt="Contemporary art" loading="lazy" data-t="Современное искусство" data-t-en="Contemporary art" data-m="Афиша лекции" data-m-en="Lecture poster"></button><figcaption class="lab"><b data-en="Contemporary art">Современное искусство</b><span data-en="Lecture poster">Афиша лекции</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: «Нерождённая 2»" data-en-aria="Open: “Unborn 2”"><img src="img/cdb841e1.jpg" width="1120" height="1400" alt="«Нерождённая 2»" data-en-alt="“Unborn 2”" loading="lazy" data-t="«Нерождённая 2»" data-t-en="“Unborn 2”" data-m="Чёрно-белая версия для соцсетей" data-m-en="Black-and-white cut for social media"></button><figcaption class="lab"><b data-en="“Unborn 2”">«Нерождённая 2»</b><span data-en="Black-and-white cut for social media">Чёрно-белая версия для соцсетей</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Как смотреть на искусство" data-en-aria="Open: How to look at art"><img src="img/66e72774.jpg" width="792" height="1400" alt="Как смотреть на искусство" data-en-alt="How to look at art" loading="lazy" data-t="Как смотреть на искусство" data-t-en="How to look at art" data-m="Афиша онлайн-лекции" data-m-en="Online lecture poster"></button><figcaption class="lab"><b data-en="How to look at art">Как смотреть на искусство</b><span data-en="Online lecture poster">Афиша онлайн-лекции</span></figcaption></figure></div>
+</section>
+<section class="hall " id="product">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 3">Зал 3</span></p>
+    <h2 data-en="Product imagery">Предметная съёмка</h2>
+    <p class="hall-d" data-en="Product shots without a photo studio. You send a photo of the product, I return a series in one style for listings, stories and ads.">Кадры товара без фотостудии. Вы присылаете фото товара, я возвращаю серию в одном стиле для карточек, сторис и рекламы.</p>
+  </header>
+  <div class="tabs" role="tablist"><button class="tab" type="button" role="tab" aria-selected="true" data-k="sweets" data-en="Bakeries and coffee shops">Кондитерские и кофейни</button><button class="tab" type="button" role="tab" aria-selected="false" data-k="beauty" data-en="Cosmetics">Косметика</button><button class="tab" type="button" role="tab" aria-selected="false" data-k="home" data-en="Home and décor">Дом и декор</button><button class="tab" type="button" role="tab" aria-selected="false" data-k="wear" data-en="Clothing and jewellery">Одежда и украшения</button><button class="tab" type="button" role="tab" aria-selected="false" data-k="people" data-en="Portraits">Портреты</button></div><div class="tiles" data-k="sweets"><figure class="work "><button class="open" type="button" aria-label="Открыть: Шоколадные трюфели в подарочной коробке" data-en-aria="Open: Chocolate truffles in a gift box"><img src="img/p-truffles.jpg" width="960" height="1200" alt="Шоколадные трюфели в подарочной коробке" data-en-alt="Chocolate truffles in a gift box" loading="lazy" data-t="Шоколадные трюфели в подарочной коробке" data-t-en="Chocolate truffles in a gift box" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Капкейки с золотым кремом" data-en-aria="Open: Cupcakes with gold frosting"><img src="img/p-cupcakes.jpg" width="960" height="1200" alt="Капкейки с золотым кремом" data-en-alt="Cupcakes with gold frosting" loading="lazy" data-t="Капкейки с золотым кремом" data-t-en="Cupcakes with gold frosting" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Медовик и чай в подстаканнике" data-en-aria="Open: Honey cake and tea in a glass holder"><img src="img/p-medovik.jpg" width="960" height="1200" alt="Медовик и чай в подстаканнике" data-en-alt="Honey cake and tea in a glass holder" loading="lazy" data-t="Медовик и чай в подстаканнике" data-t-en="Honey cake and tea in a glass holder" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Имбирные пряники в коробке с лентой" data-en-aria="Open: Gingerbread in a ribboned box"><img src="img/p-gingerbread.jpg" width="960" height="1200" alt="Имбирные пряники в коробке с лентой" data-en-alt="Gingerbread in a ribboned box" loading="lazy" data-t="Имбирные пряники в коробке с лентой" data-t-en="Gingerbread in a ribboned box" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Торт с клубникой у свечи" data-en-aria="Open: Strawberry cake by candlelight"><img src="img/p-cake.jpg" width="960" height="1200" alt="Торт с клубникой у свечи" data-en-alt="Strawberry cake by candlelight" loading="lazy" data-t="Торт с клубникой у свечи" data-t-en="Strawberry cake by candlelight" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Макаронс в розовой коробке" data-en-aria="Open: Macarons in a pink box"><img src="img/p-macarons.jpg" width="960" height="1200" alt="Макаронс в розовой коробке" data-en-alt="Macarons in a pink box" loading="lazy" data-t="Макаронс в розовой коробке" data-t-en="Macarons in a pink box" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Капучино и пачка кофе" data-en-aria="Open: Cappuccino and a bag of coffee"><img src="img/p-coffee.jpg" width="960" height="1200" alt="Капучино и пачка кофе" data-en-alt="Cappuccino and a bag of coffee" loading="lazy" data-t="Капучино и пачка кофе" data-t-en="Cappuccino and a bag of coffee" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Латте и булочки с корицей" data-en-aria="Open: Latte and cinnamon buns"><img src="img/p-latte.jpg" width="960" height="1200" alt="Латте и булочки с корицей" data-en-alt="Latte and cinnamon buns" loading="lazy" data-t="Латте и булочки с корицей" data-t-en="Latte and cinnamon buns" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Подарочный набор кофе" data-en-aria="Open: Coffee gift set"><img src="img/p-coffeebox.jpg" width="960" height="1200" alt="Подарочный набор кофе" data-en-alt="Coffee gift set" loading="lazy" data-t="Подарочный набор кофе" data-t-en="Coffee gift set" data-m="Кондитерские и кофейни" data-m-en="Bakeries and coffee shops"></button></figure></div><div class="tiles" data-k="beauty" hidden><figure class="work "><button class="open" type="button" aria-label="Открыть: Помады и пудра на золотом подносе" data-en-aria="Open: Lipsticks and powder on a gold tray"><img src="img/p-lipstick.jpg" width="960" height="1200" alt="Помады и пудра на золотом подносе" data-en-alt="Lipsticks and powder on a gold tray" loading="lazy" data-t="Помады и пудра на золотом подносе" data-t-en="Lipsticks and powder on a gold tray" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Крем с мандаринами" data-en-aria="Open: Cream with tangerines"><img src="img/p-cream.jpg" width="960" height="1200" alt="Крем с мандаринами" data-en-alt="Cream with tangerines" loading="lazy" data-t="Крем с мандаринами" data-t-en="Cream with tangerines" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Банка крема на заснеженном камне" data-en-aria="Open: Jar of cream on a snowy stone"><img src="img/p-jar.jpg" width="960" height="1200" alt="Банка крема на заснеженном камне" data-en-alt="Jar of cream on a snowy stone" loading="lazy" data-t="Банка крема на заснеженном камне" data-t-en="Jar of cream on a snowy stone" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Тюбик крема на вязаных варежках" data-en-aria="Open: Tube of cream on knitted mittens"><img src="img/p-tube.jpg" width="960" height="1200" alt="Тюбик крема на вязаных варежках" data-en-alt="Tube of cream on knitted mittens" loading="lazy" data-t="Тюбик крема на вязаных варежках" data-t-en="Tube of cream on knitted mittens" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Уходовая косметика у морозного окна" data-en-aria="Open: Skincare by a frosted window"><img src="img/p-skincare.jpg" width="960" height="1200" alt="Уходовая косметика у морозного окна" data-en-alt="Skincare by a frosted window" loading="lazy" data-t="Уходовая косметика у морозного окна" data-t-en="Skincare by a frosted window" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Косметика на атласе" data-en-aria="Open: Cosmetics on satin"><img src="img/p-satin.jpg" width="960" height="1200" alt="Косметика на атласе" data-en-alt="Cosmetics on satin" loading="lazy" data-t="Косметика на атласе" data-t-en="Cosmetics on satin" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Подарочный набор косметики" data-en-aria="Open: Cosmetics gift set"><img src="img/p-giftbox.jpg" width="960" height="1200" alt="Подарочный набор косметики" data-en-alt="Cosmetics gift set" loading="lazy" data-t="Подарочный набор косметики" data-t-en="Cosmetics gift set" data-m="Косметика" data-m-en="Cosmetics"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Сыворотка среди хвои" data-en-aria="Open: Serum among pine needles"><img src="img/p-serum.jpg" width="960" height="1200" alt="Сыворотка среди хвои" data-en-alt="Serum among pine needles" loading="lazy" data-t="Сыворотка среди хвои" data-t-en="Serum among pine needles" data-m="Косметика" data-m-en="Cosmetics"></button></figure></div><div class="tiles" data-k="home" hidden><figure class="work "><button class="open" type="button" aria-label="Открыть: Свеча с апельсинами" data-en-aria="Open: Candle with oranges"><img src="img/p-candle.jpg" width="960" height="1200" alt="Свеча с апельсинами" data-en-alt="Candle with oranges" loading="lazy" data-t="Свеча с апельсинами" data-t-en="Candle with oranges" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Набор свечей в коробке" data-en-aria="Open: Candle set in a box"><img src="img/p-candlebox.jpg" width="960" height="1200" alt="Набор свечей в коробке" data-en-alt="Candle set in a box" loading="lazy" data-t="Набор свечей в коробке" data-t-en="Candle set in a box" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Новогодний венок на двери" data-en-aria="Open: Christmas wreath on a door"><img src="img/p-wreath.jpg" width="960" height="1200" alt="Новогодний венок на двери" data-en-alt="Christmas wreath on a door" loading="lazy" data-t="Новогодний венок на двери" data-t-en="Christmas wreath on a door" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Адвент-календарь" data-en-aria="Open: Advent calendar"><img src="img/p-advent.jpg" width="960" height="1200" alt="Адвент-календарь" data-en-alt="Advent calendar" loading="lazy" data-t="Адвент-календарь" data-t-en="Advent calendar" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Букет с розами и шишками" data-en-aria="Open: Bouquet with roses and pine cones"><img src="img/p-bouquet.jpg" width="960" height="1200" alt="Букет с розами и шишками" data-en-alt="Bouquet with roses and pine cones" loading="lazy" data-t="Букет с розами и шишками" data-t-en="Bouquet with roses and pine cones" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Хохлома и рябина" data-en-aria="Open: Khokhloma and rowan berries"><img src="img/p-khokhloma.jpg" width="960" height="1200" alt="Хохлома и рябина" data-en-alt="Khokhloma and rowan berries" loading="lazy" data-t="Хохлома и рябина" data-t-en="Khokhloma and rowan berries" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Керамический чайник и чашки у окна" data-en-aria="Open: Ceramic teapot and cups by a window"><img src="img/p-teapot.jpg" width="960" height="1200" alt="Керамический чайник и чашки у окна" data-en-alt="Ceramic teapot and cups by a window" loading="lazy" data-t="Керамический чайник и чашки у окна" data-t-en="Ceramic teapot and cups by a window" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Кресло с пледом и книгой" data-en-aria="Open: Armchair with a blanket and a book"><img src="img/p-armchair.jpg" width="960" height="1200" alt="Кресло с пледом и книгой" data-en-alt="Armchair with a blanket and a book" loading="lazy" data-t="Кресло с пледом и книгой" data-t-en="Armchair with a blanket and a book" data-m="Дом и декор" data-m-en="Home and décor"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Банный предбанник с чаем" data-en-aria="Open: Banya anteroom with tea"><img src="img/p-banya.jpg" width="960" height="1200" alt="Банный предбанник с чаем" data-en-alt="Banya anteroom with tea" loading="lazy" data-t="Банный предбанник с чаем" data-t-en="Banya anteroom with tea" data-m="Дом и декор" data-m-en="Home and décor"></button></figure></div><div class="tiles" data-k="wear" hidden><figure class="work "><button class="open" type="button" aria-label="Открыть: Серьги с жемчугом на шёлке" data-en-aria="Open: Pearl earrings on silk"><img src="img/p-earrings.jpg" width="960" height="1200" alt="Серьги с жемчугом на шёлке" data-en-alt="Pearl earrings on silk" loading="lazy" data-t="Серьги с жемчугом на шёлке" data-t-en="Pearl earrings on silk" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Колье на бархатном бюсте" data-en-aria="Open: Necklace on a velvet bust"><img src="img/p-necklace.jpg" width="960" height="1200" alt="Колье на бархатном бюсте" data-en-alt="Necklace on a velvet bust" loading="lazy" data-t="Колье на бархатном бюсте" data-t-en="Necklace on a velvet bust" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Кожаные ботинки на снегу" data-en-aria="Open: Leather boots in the snow"><img src="img/p-boots.jpg" width="960" height="1200" alt="Кожаные ботинки на снегу" data-en-alt="Leather boots in the snow" loading="lazy" data-t="Кожаные ботинки на снегу" data-t-en="Leather boots in the snow" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Бархатное платье у ёлки" data-en-aria="Open: Velvet dress by the tree"><img src="img/p-velvet.jpg" width="960" height="1200" alt="Бархатное платье у ёлки" data-en-alt="Velvet dress by the tree" loading="lazy" data-t="Бархатное платье у ёлки" data-t-en="Velvet dress by the tree" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Вязаная шапка, шарф и варежки" data-en-aria="Open: Knitted hat, scarf and mittens"><img src="img/p-hat.jpg" width="960" height="1200" alt="Вязаная шапка, шарф и варежки" data-en-alt="Knitted hat, scarf and mittens" loading="lazy" data-t="Вязаная шапка, шарф и варежки" data-t-en="Knitted hat, scarf and mittens" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Свитер косами на деревянном столе" data-en-aria="Open: Cable-knit sweater on a wooden table"><img src="img/p-sweater.jpg" width="960" height="1200" alt="Свитер косами на деревянном столе" data-en-alt="Cable-knit sweater on a wooden table" loading="lazy" data-t="Свитер косами на деревянном столе" data-t-en="Cable-knit sweater on a wooden table" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Пальто и шарф у окна" data-en-aria="Open: Coat and scarf by a window"><img src="img/p-coat.jpg" width="960" height="1200" alt="Пальто и шарф у окна" data-en-alt="Coat and scarf by a window" loading="lazy" data-t="Пальто и шарф у окна" data-t-en="Coat and scarf by a window" data-m="Одежда и украшения" data-m-en="Clothing and jewellery"></button></figure></div><div class="tiles" data-k="people" hidden><figure class="work "><button class="open" type="button" aria-label="Открыть: Девушка в свитере у окна" data-en-aria="Open: Girl in a sweater by a window"><img src="img/p-cozy.jpg" width="960" height="1200" alt="Девушка в свитере у окна" data-en-alt="Girl in a sweater by a window" loading="lazy" data-t="Девушка в свитере у окна" data-t-en="Girl in a sweater by a window" data-m="Портреты" data-m-en="Portraits"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Девушка с какао" data-en-aria="Open: Girl with cocoa"><img src="img/p-cocoa.jpg" width="960" height="1200" alt="Девушка с какао" data-en-alt="Girl with cocoa" loading="lazy" data-t="Девушка с какао" data-t-en="Girl with cocoa" data-m="Портреты" data-m-en="Portraits"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Пара у ёлки" data-en-aria="Open: Couple by the tree"><img src="img/p-couple.jpg" width="960" height="1200" alt="Пара у ёлки" data-en-alt="Couple by the tree" loading="lazy" data-t="Пара у ёлки" data-t-en="Couple by the tree" data-m="Портреты" data-m-en="Portraits"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Мужчина в шарфе на зимней улице" data-en-aria="Open: Man in a scarf on a winter street"><img src="img/p-man.jpg" width="960" height="1200" alt="Мужчина в шарфе на зимней улице" data-en-alt="Man in a scarf on a winter street" loading="lazy" data-t="Мужчина в шарфе на зимней улице" data-t-en="Man in a scarf on a winter street" data-m="Портреты" data-m-en="Portraits"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Снегурочка с фонарём" data-en-aria="Open: Snegurochka with a lantern"><img src="img/p-snegurochka.jpg" width="960" height="1200" alt="Снегурочка с фонарём" data-en-alt="Snegurochka with a lantern" loading="lazy" data-t="Снегурочка с фонарём" data-t-en="Snegurochka with a lantern" data-m="Портреты" data-m-en="Portraits"></button></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Девушка в платке у деревянного дома" data-en-aria="Open: Girl in a shawl by a wooden house"><img src="img/p-shawl.jpg" width="960" height="1200" alt="Девушка в платке у деревянного дома" data-en-alt="Girl in a shawl by a wooden house" loading="lazy" data-t="Девушка в платке у деревянного дома" data-t-en="Girl in a shawl by a wooden house" data-m="Портреты" data-m-en="Portraits"></button></figure></div>
+</section>
+<section class="hall dark" id="video">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 4">Зал 4</span></p>
+    <h2 data-en="AI video">AI-видео</h2>
+    <p class="hall-d" data-en="Clips made without a camera, actors or a studio. I write the script and build the look and the movement. Vertical for Reels and Shorts, horizontal for websites and decks.">Ролики без камеры, актёров и студии. Пишу сценарий, собираю образы и движение. Вертикальные для Reels и Shorts, горизонтальные для сайта и презентаций.</p>
+  </header>
+  <div class="film-wrap"><div class="film" tabindex="0" aria-label="Ролики" data-en-aria="Clips"><figure class="reel" style="--r:960/540"><video src="video/bal.mp4" poster="video/bal.jpg" muted loop playsinline preload="none" width="960" height="540" aria-label="Бал" data-en-aria="The ball"></video><figcaption class="lab"><b data-en="The ball">Бал</b><span data-en="Hand-drawn style animation">Рисованная анимация</span></figcaption></figure><figure class="reel" style="--r:480/854"><video src="video/chasy.mp4" poster="video/chasy.jpg" muted loop playsinline preload="none" width="480" height="854" aria-label="Песочные часы" data-en-aria="Hourglass"></video><figcaption class="lab"><b data-en="Hourglass">Песочные часы</b><span data-en="Mood piece, 9 seconds">Атмосферный ролик, 9 секунд</span></figcaption></figure><figure class="reel" style="--r:480/854"><video src="video/svechi.mp4" poster="video/svechi.jpg" muted loop playsinline preload="none" width="480" height="854" aria-label="Свечи и жемчуг" data-en-aria="Candles and pearls"></video><figcaption class="lab"><b data-en="Candles and pearls">Свечи и жемчуг</b><span data-en="A film with no shoot, 30 seconds">Кино без съёмки, 30 секунд</span></figcaption></figure><figure class="reel" style="--r:540/960"><video src="video/winter1.mp4" poster="video/winter1.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Тройка" data-en-aria="Troika"></video><figcaption class="lab"><b data-en="Troika">Тройка</b><span data-en="Vertical clip for Reels">Вертикальный ролик для Reels</span></figcaption></figure><figure class="reel" style="--r:540/960"><video src="video/winter2.mp4" poster="video/winter2.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Чай у окна" data-en-aria="Tea by the window"></video><figcaption class="lab"><b data-en="Tea by the window">Чай у окна</b><span data-en="Clip for a café or a shop">Ролик для кафе и магазина</span></figcaption></figure><figure class="reel" style="--r:540/960"><video src="video/winter3.mp4" poster="video/winter3.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Портрет в кокошнике" data-en-aria="Portrait in a kokoshnik"></video><figcaption class="lab"><b data-en="Portrait in a kokoshnik">Портрет в кокошнике</b><span data-en="A portrait brought to life">Оживлённый образ</span></figcaption></figure><figure class="reel" style="--r:720/1280"><video src="video/walk.mp4" poster="video/walk.jpg" muted loop playsinline preload="none" width="720" height="1280" aria-label="Персонаж идёт сам" data-en-aria="A character that walks"></video><figcaption class="lab"><b data-en="A character that walks">Персонаж идёт сам</b><span data-en="Mascot animation">Анимация для маскота</span></figcaption></figure></div><div class="film-nav"><button type="button" class="fprev" aria-label="Назад" data-en-aria="Previous">←</button><button type="button" class="fnext" aria-label="Вперёд" data-en-aria="Next">→</button></div></div>
+</section>
+<section class="hall " id="social">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 5">Зал 5</span></p>
+    <h2 data-en="Social media for business">Соцсети бизнеса</h2>
+    <p class="hall-d" data-en="Mayak, a book lounge: event posters, a recurring “lighthouse keeper’s tip”, holiday posts and collages. A month of content in one recognisable style.">Книжная гостиная «Маяк»: афиши событий, рубрика «Совет смотрителя маяка», праздничные посты и коллажи. Месяц контента в одном узнаваемом стиле.</p>
+  </header>
+  <div class="row5 strip"><figure class="work "><button class="open" type="button" aria-label="Открыть: Поздравление" data-en-aria="Open: Greeting"><img src="img/4a19f465.jpg" width="880" height="1168" alt="Поздравление" data-en-alt="Greeting" loading="lazy" data-t="Поздравление" data-t-en="Greeting" data-m="Новогодний пост" data-m-en="New Year post"></button><figcaption class="lab"><b data-en="Greeting">Поздравление</b><span data-en="New Year post">Новогодний пост</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Афиша события" data-en-aria="Open: Event poster"><img src="img/120112ea.jpg" width="880" height="1168" alt="Афиша события" data-en-alt="Event poster" loading="lazy" data-t="Афиша события" data-t-en="Event poster" data-m="Вечер чтений при свечах" data-m-en="Candlelit reading night"></button><figcaption class="lab"><b data-en="Event poster">Афиша события</b><span data-en="Candlelit reading night">Вечер чтений при свечах</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Рубрика" data-en-aria="Open: Recurring series"><img src="img/8685581a.jpg" width="880" height="1168" alt="Рубрика" data-en-alt="Recurring series" loading="lazy" data-t="Рубрика" data-t-en="Recurring series" data-m="«Совет смотрителя маяка»" data-m-en="“The lighthouse keeper’s tip”"></button><figcaption class="lab"><b data-en="Recurring series">Рубрика</b><span data-en="“The lighthouse keeper’s tip”">«Совет смотрителя маяка»</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Итоги двух месяцев" data-en-aria="Open: Two months in review"><img src="img/539c5ddc.jpg" width="880" height="1168" alt="Итоги двух месяцев" data-en-alt="Two months in review" loading="lazy" data-t="Итоги двух месяцев" data-t-en="Two months in review" data-m="Коллаж" data-m-en="Collage"></button><figcaption class="lab"><b data-en="Two months in review">Итоги двух месяцев</b><span data-en="Collage">Коллаж</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Анонс месяца" data-en-aria="Open: Monthly line-up"><img src="img/15cf1302.jpg" width="880" height="1168" alt="Анонс месяца" data-en-alt="Monthly line-up" loading="lazy" data-t="Анонс месяца" data-t-en="Monthly line-up" data-m="Огни декабря" data-m-en="Lights of December"></button><figcaption class="lab"><b data-en="Monthly line-up">Анонс месяца</b><span data-en="Lights of December">Огни декабря</span></figcaption></figure></div>
+</section>
+<section class="hall " id="illustration">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 6">Зал 6</span></p>
+    <h2 data-en="Illustration">Иллюстрация</h2>
+    <p class="hall-d" data-en="Characters for a board game: a gothic comedy in ink and watercolour. I make mascots, covers and merch the same way, one style across the whole series.">Персонажи настольной игры: готическая комедия в технике туши и акварели. Так же делаю маскотов, обложки и мерч в одном стиле на всю серию.</p>
+  </header>
+  <div class="row6"><figure class="work "><button class="open" type="button" aria-label="Открыть: Маг" data-en-aria="Open: The mage"><img src="img/cb1599af.jpg" width="930" height="1400" alt="Маг" data-en-alt="The mage" loading="lazy" data-t="Маг" data-t-en="The mage" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The mage">Маг</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Рыцарь и призрак" data-en-aria="Open: The knight and the ghost"><img src="img/2966aef9.jpg" width="930" height="1400" alt="Рыцарь и призрак" data-en-alt="The knight and the ghost" loading="lazy" data-t="Рыцарь и призрак" data-t-en="The knight and the ghost" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The knight and the ghost">Рыцарь и призрак</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Оранжерея" data-en-aria="Open: The greenhouse"><img src="img/e045cf4d.jpg" width="930" height="1400" alt="Оранжерея" data-en-alt="The greenhouse" loading="lazy" data-t="Оранжерея" data-t-en="The greenhouse" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The greenhouse">Оранжерея</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Поэт" data-en-aria="Open: The poet"><img src="img/d4827e4d.jpg" width="930" height="1400" alt="Поэт" data-en-alt="The poet" loading="lazy" data-t="Поэт" data-t-en="The poet" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The poet">Поэт</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Кухарка" data-en-aria="Open: The cook"><img src="img/bc2ad481.jpg" width="930" height="1400" alt="Кухарка" data-en-alt="The cook" loading="lazy" data-t="Кухарка" data-t-en="The cook" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The cook">Кухарка</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Дворецкий" data-en-aria="Open: The butler"><img src="img/6084550c.jpg" width="930" height="1400" alt="Дворецкий" data-en-alt="The butler" loading="lazy" data-t="Дворецкий" data-t-en="The butler" data-m="Тушь и акварель, персонаж настольной игры" data-m-en="Ink and watercolour style, board game character"></button><figcaption class="lab"><b data-en="The butler">Дворецкий</b><span data-en="Ink and watercolour style, board game character">Тушь и акварель, персонаж настольной игры</span></figcaption></figure></div>
+</section>
 
-<main>
-<section class="sec c-ink" id="before">
-  <div class="head rv">
-    <h2>Было фото, стало афишей</h2>
-    <p>Потяните ползунок. Слева исходный снимок с телефона, справа то, что получил заказчик. Лицо и люди остаются собой, меняется всё вокруг.</p>
+<section class="paper" id="price">
+  <header class="hall-head">
+    <h2 data-en="Services and prices">Услуги и цены</h2>
+    <p class="hall-d" data-en="The price is fixed before I start. 50% upfront, the rest once you are happy with the result.">Цена фиксируется до начала работы. Предоплата 50%, остальное после того, как вам понравится результат.</p>
+  </header>
+  <div class="price only-ru">
+    <div><h3>Бизнесу</h3><ul class="list"><li><div class="ln"><span class="nm">AI-фото товара и одежды</span><i></i><span class="pr">690 / 2 990 / 4 990 ₽</span></div><p>1, 5 или 10 кадров в одном стиле</p></li><li><div class="ln"><span class="nm">AI-видео 5–8 секунд</span><i></i><span class="pr">1 490 ₽</span></div><p>Оживление вашего кадра</p></li><li><div class="ln"><span class="nm">Ролик или мультфильм до 30 секунд</span><i></i><span class="pr">от 4 990 ₽</span></div><p>Сценарий, монтаж, музыка</p></li><li><div class="ln"><span class="nm">AI-фильм около 5 минут</span><i></i><span class="pr">24 450 ₽</span></div><p>Сценарий, постоянные персонажи, озвучка</p></li><li><div class="ln"><span class="nm">AI-сериал, 20 серий</span><i></i><span class="pr">75 000 ₽</span></div><p>Серии по 45–60 секунд</p></li><li><div class="ln"><span class="nm">Афиша, постер, иллюстрация</span><i></i><span class="pr">от 3 000 ₽</span></div><p>Под событие, фильм или бренд</p></li><li><div class="ln"><span class="nm">Сайт для бизнеса под ключ</span><i></i><span class="pr">17 000 ₽</span></div><p>Одностраничный, с AI-визуалом</p></li></ul></div>
+    <div><h3>Себе и в подарок</h3><ul class="list"><li><div class="ln"><span class="nm">Портрет «вы в картине»</span><i></i><span class="pr">1 490 ₽</span></div><p>По одному фото, файл для печати на холсте. Пара или семья от 2 990 ₽</p></li><li><div class="ln"><span class="nm">Фотосессия без студии</span><i></i><span class="pr">3 490 ₽</span></div><p>10 кадров, 2–3 образа по фото с телефона</p></li><li><div class="ln"><span class="nm">Оживлённая открытка</span><i></i><span class="pr">1 490 ₽</span></div><p>5–8 секунд, семья в зимней сказке или поздравление от Деда Мороза</p></li><li><div class="ln"><span class="nm">Мастер-класс по рисованию в Москве</span><i></i><span class="pr">2 500 ₽ с гостя</span></div><p>2 часа, до 10 гостей, материалы включены</p></li><li><div class="ln"><span class="nm">Подарочный сертификат</span><i></i><span class="pr">любая сумма</span></div><p>На любую услугу</p></li></ul></div>
   </div>
-  <div class="ba-wrap">
-    <div class="ba-a rv">
-      <div class="ba" style="--x:50%">
-        <img src="img/before-lecture.jpg" alt="Исходное фото: женщина в очках и жемчуге" width="1045" height="1400">
-        <img class="after" src="img/61c66151.jpg" alt="Готовая афиша лекции о пластическом гриме в кино" width="1045" height="1400">
-        <span class="handle"></span><span class="knob" aria-hidden="true">↔</span>
-        <span class="tag l">Было</span><span class="tag r">Стало</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Сравнить исходное фото и афишу">
-      </div>
-      <div class="label"><b>Афиша лекции</b><span>Из одного портрета: стиль старого Голливуда, монстры классического кино, ар-деко</span></div>
-    </div>
-    <div class="ba-b rv">
-      <div class="ba" style="--x:50%">
-        <img src="img/before-series.jpg" alt="Исходное фото: двое актёров на зимней улице" width="792" height="1400">
-        <img class="after" src="img/1ccea6b8.jpg" alt="Постер сериала «Нерождённая 2»" width="792" height="1400">
-        <span class="handle"></span><span class="knob" aria-hidden="true">↔</span>
-        <span class="tag l">Было</span><span class="tag r">Стало</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Сравнить исходное фото и постер сериала">
-      </div>
-      <div class="label"><b>«Нерождённая 2»</b><span>Постер сериала из кадра со съёмочной площадки</span></div>
-    </div>
+  <div class="price only-en">
+    <div><h3>For business</h3><ul class="list"><li><div class="ln"><span class="nm">AI product shots</span><i></i><span class="pr">$79 / $139</span></div><p>5 or 10 images in one style</p></li><li><div class="ln"><span class="nm">AI video ad, up to 15 seconds</span><i></i><span class="pr">$119</span></div><p>Script, edit, music</p></li><li><div class="ln"><span class="nm">AI video ad, up to 30 seconds</span><i></i><span class="pr">$219</span></div><p>The same plus voiceover and captions</p></li><li><div class="ln"><span class="nm">Poster, illustration, surreal art</span><i></i><span class="pr">from $60</span></div><p>For an event, a film or a brand</p></li></ul></div>
+    <div><h3>For you and as a gift</h3><ul class="list"><li><div class="ln"><span class="nm">AI portrait session</span><i></i><span class="pr">$59</span></div><p>10 photos, 2–3 looks, from your phone pictures</p></li><li><div class="ln"><span class="nm">Gift certificate</span><i></i><span class="pr">any amount</span></div><p>For any service</p></li></ul></div>
+  </div>
+  <div class="terms">
+    <div><b>1–3 <span data-en="days">дня</span></b><span data-en="turnaround. Rush within 24 hours: +30%">срок работы. Срочно за 24 часа: +30%</span></div>
+    <div><b><span data-en="1 revision">1 правка</span></b><span data-en="included in the price">входит в цену</span></div>
+    <div><b><span data-en="until 20 December">до 20 декабря</span></b><span data-en="I take New Year orders">принимаю новогодние заказы</span></div>
+  </div>
+  <h3 class="sub"><span data-en="How to order">Как заказать</span></h3>
+  <ol class="steps"><li><b data-en="You write">Пишете</b> <span data-en="to me on Telegram @lyapina_art or in Instagram Direct.">в Telegram @lyapina_art или в Direct.</span></li><li><b data-en="You send">Присылаете</b> <span data-en="photos, the product or references.">фото, товар или референсы.</span></li><li><b data-en="We agree">Согласуем</b> <span data-en="on the look, the deadline and the price.">образ, срок и цену.</span></li><li><b data-en="You receive">Получаете</b> <span data-en="the images or the clip in 1–3 days.">кадры или ролик через 1–3 дня.</span></li></ol>
+  <h3 class="sub"><span data-en="Questions">Вопросы</span></h3>
+  <div class="faq"><details><summary data-en="Will it look like me?">Будет похоже на меня?</summary><p data-en="Yes. You send 5–10 photos of yourself from different angles, and the look is built on your face. If something is off, one revision is included.">Да. Вы присылаете 5–10 своих фото с разных ракурсов, и образ строится на вашем лице. Если что-то не так, одна правка входит в цену.</p></details><details><summary data-en="What do you need from a brand?">Что нужно от бренда?</summary><p data-en="A photo of the product or the product itself, a couple of references you like, and where the images will live: a marketplace, a website, ads.">Фото товара или сам товар, пара референсов того, что нравится, и где кадры будут жить: маркетплейс, сайт, реклама.</p></details><details><summary data-en="How long does it take?">Сколько ждать?</summary><p data-en="1–3 days after we agree on the brief. If you need it within 24 hours, I can rush it for an extra 30%.">1–3 дня от согласования. Если нужно за 24 часа, сделаю срочно с доплатой 30%.</p></details><details><summary data-en="How do I pay?">Как оплатить?</summary><p data-en="50% upfront once we have agreed on the look, the deadline and the price. The rest when the work is done.">Предоплата 50% после того, как согласуем образ, срок и цену. Остальное после готовой работы.</p></details><details><summary data-en="Can I give it as a gift?">Можно подарить?</summary><p data-en="Yes, there is a gift certificate for any amount and any service. I take New Year orders until 20 December.">Да, есть сертификат на любую сумму и любую услугу. Новогодние заказы принимаю до 20 декабря.</p></details></div>
+</section>
+
+<section class="paper about" id="about">
+  <h2 data-en="To me, a neural network is a tool, the same as a brush.">Нейросети для меня такой же инструмент, как кисть.</h2>
+  <div class="about-t">
+    <p data-en="I’m Nadezhda Lyapina, an artist. I write about art history in my blog @nl__artist. In every piece, the composition, light and colour are my own decisions.">Я Надежда Ляпина, художница. Рассказываю об истории искусства в блоге @nl__artist. Композицию, свет и цвет в каждой работе я ставлю сама.</p>
+    <p data-en="That is why the studio’s images don’t look like “typical AI”: each one has a reference in painting, film or print, and I finish faces and hands by hand. I never publish clients’ faces without their consent.">Поэтому кадры студии не выглядят как «типичная нейросеть»: у каждого есть референс из живописи, кино или журнала, а лица и руки я довожу вручную. Лица клиентов не публикую без их согласия.</p>
   </div>
 </section>
 
-<section class="sec c-ice" id="winter">
-  <div class="head rv">
-    <h2>Новый год в кадре</h2>
-    <p>Тройка на закате, самовар у морозного окна, портрет в кокошнике. Такие ролики и фото я делаю для брендов к праздникам и для вас в подарок.</p>
-  </div>
-  <div class="win">
-    <div class="w1 rv"><div class="fig r916"><video src="video/winter1.mp4" poster="video/winter1.jpg" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-label="Тройка белых коней на зимнем закате"></video></div><div class="label"><b>Тройка</b><span>Вертикальный ролик для Reels</span></div></div>
-    <div class="w2 rv"><div class="fig r916"><video src="video/winter2.mp4" poster="video/winter2.jpg" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-label="Самовар и чай с баранками у морозного окна"></video></div><div class="label"><b>Чай у окна</b><span>Ролик для кафе и магазина</span></div></div>
-    <div class="w3 rv"><div class="fig r916"><video src="video/winter3.mp4" poster="video/winter3.jpg" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-label="Девушка в кокошнике и узорном платке среди рябины"></video></div><div class="label"><b>Портрет в кокошнике</b><span>Оживлённый образ</span></div></div>
-    <div class="offer rv">
-      <div class="what">Новогодний портрет</div>
-      <div class="price">1 490 ₽</div>
-      <p class="note">3 фото в одном образе по вашим 5–10 снимкам. Фотосессия на 10 кадров и 2–3 образа стоит 3 490 ₽. Есть подарочный сертификат.</p>
-      <span class="deadline">Заказы до 20 декабря</span><br>
-      <a class="btn" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82.%20%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%3A%20">Хочу портрет <span class="ar">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec c-pine" id="product">
-  <div class="head rv">
-    <h2>Предметка к празднику</h2>
-    <p>Кадры товара без фотостудии: кондитерские, кофейни, косметика, свечи, украшения. Присылаете фото товара, получаете серию в одном стиле для карточек, сторис и рекламы.</p>
-  </div>
-  <div class="sheet">
-    <div class="run rv"><h3>Кондитерские и кофейни</h3><div class="tiles"><div class="fig"><img src="img/p-truffles.jpg" alt="Шоколадные трюфели в подарочной коробке" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-cupcakes.jpg" alt="Капкейки с золотым кремом" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-medovik.jpg" alt="Медовик и чай в подстаканнике" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-gingerbread.jpg" alt="Имбирные пряники в коробке с лентой" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-cake.jpg" alt="Торт с клубникой у свечи" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-macarons.jpg" alt="Макаронс в розовой коробке" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-coffee.jpg" alt="Капучино и пачка кофе" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-latte.jpg" alt="Латте и булочки с корицей" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-coffeebox.jpg" alt="Подарочный набор кофе" width="960" height="1200" loading="lazy"></div></div></div>
-    <div class="run rv"><h3>Косметика</h3><div class="tiles"><div class="fig"><img src="img/p-lipstick.jpg" alt="Помады и пудра на золотом подносе" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-cream.jpg" alt="Крем с мандаринами" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-jar.jpg" alt="Банка крема на заснеженном камне" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-tube.jpg" alt="Тюбик крема на вязаных варежках" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-skincare.jpg" alt="Уходовая косметика у морозного окна" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-satin.jpg" alt="Косметика на атласе" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-giftbox.jpg" alt="Подарочный набор косметики" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-serum.jpg" alt="Сыворотка среди хвои" width="960" height="1200" loading="lazy"></div></div></div>
-    <div class="run rv"><h3>Дом, уют, декор</h3><div class="tiles"><div class="fig"><img src="img/p-candle.jpg" alt="Свеча с апельсинами" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-candlebox.jpg" alt="Набор свечей в коробке" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-wreath.jpg" alt="Новогодний венок на двери" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-advent.jpg" alt="Адвент-календарь" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-bouquet.jpg" alt="Букет с розами и шишками" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-khokhloma.jpg" alt="Хохлома и рябина" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-teapot.jpg" alt="Керамический чайник и чашки у окна" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-armchair.jpg" alt="Кресло с пледом и книгой" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-banya.jpg" alt="Банный предбанник с чаем" width="960" height="1200" loading="lazy"></div></div></div>
-    <div class="run rv"><h3>Одежда, обувь, украшения</h3><div class="tiles"><div class="fig"><img src="img/p-earrings.jpg" alt="Серьги с жемчугом на шёлке" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-necklace.jpg" alt="Колье на бархатном бюсте" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-boots.jpg" alt="Кожаные ботинки на снегу" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-velvet.jpg" alt="Бархатное платье у ёлки" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-hat.jpg" alt="Вязаная шапка, шарф и варежки" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-sweater.jpg" alt="Свитер косами на деревянном столе" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-coat.jpg" alt="Пальто и шарф у окна" width="960" height="1200" loading="lazy"></div></div></div>
-    <div class="run rv"><h3>Новогодние портреты</h3><div class="tiles"><div class="fig"><img src="img/p-cozy.jpg" alt="Девушка в свитере у окна" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-cocoa.jpg" alt="Девушка с какао" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-couple.jpg" alt="Пара у ёлки" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-man.jpg" alt="Мужчина в шарфе на зимней улице" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-snegurochka.jpg" alt="Снегурочка с фонарём" width="960" height="1200" loading="lazy"></div><div class="fig"><img src="img/p-shawl.jpg" alt="Девушка в платке у деревянного дома" width="960" height="1200" loading="lazy"></div></div></div>
-  </div>
-  <div class="g"><a class="more rv" style="grid-column:1/13" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BC%D0%B5%D1%82%D0%BA%D0%B0.%20%D0%A2%D0%BE%D0%B2%D0%B0%D1%80%3A%20">Хочу такие кадры своего товара →</a></div>
-</section>
-
-<section class="sec c-ox" id="work">
-  <div class="head rv">
-    <h2>Одежда</h2>
-    <p>Съёмка дизайнерского трикотажа, доведённая до журнального кадра: свет, цвет, плёночное зерно, фактура пряжи. Для брендов одежды, лукбуков и маркетплейсов. Сначала делаю тестовый кадр на вашем товаре.</p>
-  </div>
-  <div class="fash">
-    <div class="f1 rv"><div class="fig r34"><img src="img/812d3d10.jpg" alt="Две модели в бордовом трикотаже у белой стены" width="848" height="1264" loading="lazy"></div><div class="label"><b>Трикотаж, осень</b><span>Две модели, одна история</span></div></div>
-    <div class="f2 rv"><div class="fig r45"><img src="img/7c98efeb.jpg" alt="Модель в вязаном корсете серо-зелёного цвета" width="896" height="1200" loading="lazy"></div><div class="label"><b>Корсет из пряжи</b><span>Обработка под печатный журнал</span></div></div>
-    <div class="f3 rv"><div class="fig r34"><img src="img/cdeba5b7.jpg" alt="Модель с красным каре в объёмном свитере" width="896" height="1200" loading="lazy"></div><div class="label"><b>Объём</b><span>Обложка лукбука</span></div></div>
-    <div class="f4 rv"><div class="fig r45"><img src="img/73f8f19a.jpg" alt="Крупный план белого воротника из мятой ткани" width="928" height="1152" loading="lazy"></div><div class="label"><b>Деталь</b><span>Крупный план для карточки товара</span></div></div>
-    <div class="f5 rv"><div class="fig r45"><img src="img/a4c07dd8.jpg" alt="Модель в кремовом платье из рваного трикотажа" width="848" height="1264" loading="lazy" style="object-position:50% 20%"></div><div class="label"><b>Платье-сетка</b><span>Полный рост, без пересвета на белом</span></div></div>
-    <p class="remark rv">Видно каждую петлю, а кадр остаётся живым.</p>
-  </div>
-  <div class="g"><a class="more rv" style="grid-column:1/13" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D1%8B%20%D0%BA%D0%B0%D0%B4%D1%80%D1%8B%20%D0%BE%D0%B4%D0%B5%D0%B6%D0%B4%D1%8B.%20%D0%91%D1%80%D0%B5%D0%BD%D0%B4%3A%20">Хочу кадры для своего бренда →</a></div>
-</section>
-
-<section class="sec c-night" id="posters">
-  <div class="head rv">
-    <h2>Афиши и кино</h2>
-    <p>Постеры к сериалам и фильмам, афиши лекций и событий. Жанр читается с первого взгляда, а дата и адрес видны даже в ленте.</p>
-  </div>
-  <div class="post">
-    <div class="p1 rv"><div class="fig"><img src="img/754cb013.jpg" alt="Афиша лекции «Почему все любят Ван Гога» в стиле его картины" width="792" height="1400" loading="lazy"></div><div class="label"><b>Ван Гог</b><span>Афиша лекции</span></div></div>
-    <div class="p2 rv"><div class="fig"><img src="img/4e369d69.jpg" alt="Постер документального фильма «Откуда корни растут»" width="792" height="1400" loading="lazy"></div><div class="label"><b>«Откуда корни растут»</b><span>Постер документального проекта</span></div></div>
-    <div class="p3 rv"><div class="fig"><img src="img/d4b6b27b.jpg" alt="Афиша лекции «Почему вам не нравится современное искусство»" width="792" height="1400" loading="lazy"></div><div class="label"><b>Современное искусство</b><span>Афиша лекции</span></div></div>
-    <div class="p4 rv"><div class="fig"><img src="img/cdb841e1.jpg" alt="Чёрно-белый постер с двумя героями на зимней улице" width="1120" height="1400" loading="lazy"></div><div class="label"><b>«Нерождённая 2»</b><span>Чёрно-белая версия для соцсетей</span></div></div>
-    <div class="p5 rv"><div class="fig"><img src="img/66e72774.jpg" alt="Афиша лекции «Как смотреть на искусство?» со статуей Давида" width="792" height="1400" loading="lazy"></div><div class="label"><b>Как смотреть на искусство</b><span>Афиша онлайн-лекции</span></div></div>
-  </div>
-  <div class="g"><a class="more rv" style="grid-column:1/13" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B0%D1%84%D0%B8%D1%88%D0%B0.%20%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5%3A%20">Заказать афишу →</a></div>
-</section>
-
-<section class="sec c-ink" id="video">
-  <div class="head rv">
-    <h2>AI-видео</h2>
-    <p>Ролики без камеры, актёров и студии. Пишу сценарий, собираю образы и движение. Вертикальные для Reels и Shorts, горизонтальные для сайта и презентаций.</p>
-  </div>
-  <div class="vids">
-    <div class="v1 rv"><div class="fig r916"><video src="video/chasy.mp4" poster="video/chasy.jpg" muted loop playsinline autoplay preload="metadata" width="480" height="854" aria-label="Песочные часы и свеча, героиня в кокошнике"></video></div><div class="label"><b>Песочные часы</b><span>Атмосферный ролик, 9 секунд</span></div></div>
-    <div class="v2 rv"><div class="fig r169"><video src="video/bal.mp4" poster="video/bal.jpg" muted loop playsinline autoplay preload="metadata" width="960" height="540" aria-label="2D-анимация: художник пишет картину на балу"></video></div><div class="label"><b>Бал</b><span>Рисованная анимация, горизонтальный формат</span></div></div>
-    <div class="v3 rv"><div class="fig r916"><video src="video/svechi.mp4" poster="video/svechi.jpg" muted loop playsinline autoplay preload="metadata" width="480" height="854" aria-label="Две героини в кокошниках смеются у свечей"></video></div><div class="label"><b>Свечи и жемчуг</b><span>Кино без съёмки, 30 секунд</span></div></div>
-    <div class="v4 rv"><div class="fig r916"><video src="video/walk.mp4" poster="video/walk.jpg" muted loop playsinline autoplay preload="metadata" width="720" height="1280" aria-label="Анимированный персонаж идёт по улице"></video></div><div class="label"><b>Персонаж идёт сам</b><span>Анимация для маскота</span></div></div>
-    <div class="v5 rv"><div class="fig r916"><video src="video/winter1.mp4" poster="video/winter1.jpg" muted loop playsinline autoplay preload="metadata" width="540" height="960" aria-label="Тройка белых коней на зимнем закате"></video></div><div class="label"><b>Тройка</b><span>Праздничный ролик</span></div></div>
-  </div>
-  <div class="g"><a class="more rv" style="grid-column:1/13" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20AI-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%20%D0%94%D0%BB%D1%8F%20%D1%87%D0%B5%D0%B3%D0%BE%3A%20">Хочу такой ролик →</a></div>
-</section>
-
-<section class="sec c-amber" id="smm">
-  <div class="head rv">
-    <h2>Соцсети бизнеса</h2>
-    <p>Книжная гостиная «Маяк»: афиши событий, рубрика «Совет смотрителя маяка», праздничные посты и коллажи. Месяц контента в одном узнаваемом стиле.</p>
-  </div>
-  <div class="smm">
-    <div class="a rv"><div class="fig r34"><img src="img/4a19f465.jpg" alt="Новогодний натюрморт с маяком и меловой доской «С Новым годом»" width="880" height="1168" loading="lazy"></div><div class="label"><b>Поздравление</b><span>Новогодний пост</span></div></div>
-    <div class="b rv"><div class="fig r34"><img src="img/120112ea.jpg" alt="Меловая афиша «Зимний вечер чтений при свечах»" width="880" height="1168" loading="lazy"></div><div class="label"><b>Афиша события</b><span>Вечер чтений</span></div></div>
-    <div class="c rv"><div class="fig r34"><img src="img/8685581a.jpg" alt="Карточка рубрики «Совет смотрителя маяка №1»" width="880" height="1168" loading="lazy"></div><div class="label"><b>Рубрика</b><span>«Совет смотрителя маяка»</span></div></div>
-    <div class="d rv"><div class="fig r34"><img src="img/539c5ddc.jpg" alt="Коллаж из шести кадров с событий книжной гостиной" width="880" height="1168" loading="lazy"></div><div class="label"><b>Итоги двух месяцев</b><span>Коллаж</span></div></div>
-    <div class="e rv"><div class="fig r34"><img src="img/15cf1302.jpg" alt="Меловая афиша «Огни декабря» со списком событий" width="880" height="1168" loading="lazy"></div><div class="label"><b>Анонс месяца</b><span>Огни декабря</span></div></div>
-  </div>
-  <div class="g"><a class="more rv" style="grid-column:1/13" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D1%8B%20%D0%B2%D0%B8%D0%B7%D1%83%D0%B0%D0%BB%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%BE%D1%86%D1%81%D0%B5%D1%82%D0%B5%D0%B9.%20%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%3A%20">Обсудить контент на месяц →</a></div>
-</section>
-
-<section class="sec c-cocoa" id="art">
-  <div class="head rv">
-    <h2>Иллюстрация</h2>
-    <p>Персонажи для настольной игры: готическая комедия в технике туши и акварели. Так же делаю маскотов, обложки и мерч в одном стиле на всю серию.</p>
-  </div>
-  <div class="ill">
-    <div class="i1 rv"><div class="fig r34"><img src="img/cb1599af.jpg" alt="Иллюстрация: старый гном-маг с книгой черепов" width="930" height="1400" loading="lazy"></div><div class="label"><b>Маг</b><span>Персонаж</span></div></div>
-    <div class="i2 rv"><div class="fig r34"><img src="img/2966aef9.jpg" alt="Иллюстрация: девушка-рыцарь с призраком за спиной" width="930" height="1400" loading="lazy"></div><div class="label"><b>Рыцарь и призрак</b><span>Персонаж</span></div></div>
-    <div class="i3 rv"><div class="fig r34"><img src="img/e045cf4d.jpg" alt="Иллюстрация: хищное растение с ключом в колбе" width="930" height="1400" loading="lazy"></div><div class="label"><b>Оранжерея</b><span>Сцена</span></div></div>
-    <div class="i4 rv"><div class="fig r34"><img src="img/d4827e4d.jpg" alt="Иллюстрация: поэт-вампир с пером и черепом" width="930" height="1400" loading="lazy"></div><div class="label"><b>Поэт</b><span>Персонаж</span></div></div>
-    <div class="i5 rv"><div class="fig r34"><img src="img/bc2ad481.jpg" alt="Иллюстрация: призрачная кухарка с пирогом" width="930" height="1400" loading="lazy"></div><div class="label"><b>Кухарка</b><span>Персонаж</span></div></div>
-    <div class="i6 rv"><div class="fig r34"><img src="img/6084550c.jpg" alt="Иллюстрация: дворецкий-зомби с подносом" width="930" height="1400" loading="lazy"></div><div class="label"><b>Дворецкий</b><span>Персонаж</span></div></div>
-  </div>
-</section>
-
-<section class="sec c-ox" id="pick">
-  <div class="g"><div style="grid-column:1/13">
-    <h2 class="rv">Что нужно вам?</h2>
-    <div class="chips" role="group" aria-label="Выберите задачу">
-      <button class="chip" type="button" data-k="cloth" aria-pressed="true">Одежда и товар</button>
-      <button class="chip" type="button" data-k="portrait" aria-pressed="false">Портрет себе</button>
-      <button class="chip" type="button" data-k="poster" aria-pressed="false">Афиша или постер</button>
-      <button class="chip" type="button" data-k="video" aria-pressed="false">AI-ролик</button>
-      <button class="chip" type="button" data-k="smm" aria-pressed="false">Соцсети</button>
-      <button class="chip" type="button" data-k="art" aria-pressed="false">Иллюстрация</button>
-    </div>
-    <div class="result" aria-live="polite">
-      <div class="thumbs">
-        <div class="fig"><img src="img/918f53e4.jpg" alt="" width="928" height="1152" loading="lazy"></div>
-        <div class="fig"><img src="img/63139957.jpg" alt="" width="896" height="1200" loading="lazy"></div>
-        <div class="fig"><img src="img/117d617c.jpg" alt="" width="896" height="1200" loading="lazy"></div>
-      </div>
-      <div class="offer">
-        <div class="what">Кадры одежды и предметка</div>
-        <div class="price">от 5 990 ₽</div>
-        <p class="note">5 кадров, 10 кадров стоят 9 990 ₽. Для бренда со своим ТЗ сначала делаю тестовый кадр.</p>
-        <a class="btn" href="https://t.me/lyapina_art">Написать про съёмку <span class="ar">→</span></a>
-      </div>
-    </div>
-  </div></div>
-</section>
-
-<section class="sec c-coral" id="price">
-  <div class="menu">
-    <div class="lh rv">
-      <h2>Цены</h2>
-      <p>Цена фиксируется до начала работы. Предоплата 50%, остальное после того, как вам понравится результат.</p>
-    </div>
-    <div class="cols">
-      <div>
-        <div class="grp rv"><h3>Для бизнеса, ₽</h3>
-          <div class="it"><div class="r"><span>AI-предметка</span><span>5 990 / 9 990</span></div><p>5 или 10 кадров товара или одежды</p></div>
-          <div class="it"><div class="r"><span>Оживление кадра</span><span>3 000</span></div><p>Видео 5–10 секунд из вашего фото</p></div>
-          <div class="it"><div class="r"><span>Рекламный ролик 15 с</span><span>8 000</span></div><p>Сценарий, монтаж, музыка</p></div>
-          <div class="it"><div class="r"><span>Рекламный ролик 30 с</span><span>15 000</span></div><p>То же плюс озвучка и титры</p></div>
-          <div class="it"><div class="r"><span>Арт и сюрреализм</span><span>от 3 000</span></div><p>Афиша, постер, иллюстрация под задачу</p></div>
-        </div>
-      </div>
-      <div>
-        <div class="grp rv"><h3>Портреты, ₽</h3>
-          <div class="it"><div class="r"><span>Новогодний AI-портрет</span><span>1 490</span></div><p>3 фото, 1 образ</p></div>
-          <div class="it"><div class="r"><span>Нейрофотосессия</span><span>3 490</span></div><p>10 фото, 2–3 образа</p></div>
-          <div class="it"><div class="r"><span>Подарочный сертификат</span><span>любая сумма</span></div><p>На любую услугу</p></div>
-        </div>
-        <div class="grp rv"><h3>Условия</h3>
-          <div class="it"><div class="r"><span>Срок</span><span>1–3 дня</span></div><p>Срочно за 24 часа: +30%</p></div>
-          <div class="it"><div class="r"><span>Правка</span><span>1 бесплатно</span></div><p>Работаю на русском и английском</p></div>
-        </div>
-      </div>
-    </div>
-    <ol class="steps rv">
-      <li><b>Пишете</b> в Telegram @lyapina_art или в Direct.</li>
-      <li><b>Присылаете</b> фото, товар или референсы.</li>
-      <li><b>Согласуем</b> образ, срок и цену.</li>
-      <li><b>Получаете</b> кадры или ролик через 1–3 дня.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec c-ink" id="faq">
-  <div class="faq">
-    <h2 class="rv">Вопросы</h2>
-    <div class="qs">
-      <details class="rv"><summary>Будет похоже на меня?</summary><p>Да. Вы присылаете 5–10 своих фото с разных ракурсов, и образ строится на вашем лице. Если что-то не так, одна правка входит в цену.</p></details>
-      <details class="rv"><summary>Что нужно от бренда?</summary><p>Фото товара или сам товар, пара референсов того, что нравится, и где кадры будут жить: маркетплейс, сайт, реклама. Для нового бренда сначала делаю тестовый кадр.</p></details>
-      <details class="rv"><summary>Сколько ждать?</summary><p>1–3 дня от согласования. Если нужно за 24 часа, сделаю срочно с доплатой 30%.</p></details>
-      <details class="rv"><summary>Как оплатить?</summary><p>Предоплата 50% после того, как согласуем образ, срок и цену. Остальное после готовой работы.</p></details>
-      <details class="rv"><summary>Можно подарить?</summary><p>Да, есть сертификат на любую сумму и любую услугу. Новогодние заказы принимаю до 20 декабря.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec c-night" id="about">
-  <div class="about">
-    <h2 class="rv">Обо мне</h2>
-    <div class="txt rv">
-      <p>Я Надежда Ляпина, художница. Рассказываю об истории искусства в блоге @nl__artist. Нейросети для меня такой же инструмент, как кисть: композицию, свет и цвет я ставлю сама.</p>
-      <p>Поэтому кадры студии не выглядят как «типичная нейросеть»: у каждого есть референс из живописи, кино или журнала, а лица и руки я довожу вручную. Лица клиентов не публикую без их согласия.</p>
-    </div>
-  </div>
-</section>
-
-<section class="contact c-ox" id="contact">
-  <p class="st rv">Напишите задачу, и я покажу, как это будет выглядеть.</p>
-  <div class="ln rv">
-    <a class="btn" href="https://t.me/lyapina_art">Написать в Telegram <span class="ar">→</span></a>
-    <a class="tx" href="https://t.me/lyapina_studio">Канал студии</a>
-    <a class="tx" href="https://instagram.com/lyapina.studio">Instagram @lyapina.studio</a>
-    <p class="small">Москва и онлайн. Отвечаю в течение дня.</p>
+<section class="contact" id="contact">
+  <h2 data-en="Tell me what you need, and I’ll show you how it will look.">Напишите задачу, и я покажу, как это будет выглядеть.</h2>
+  <div class="contact-r">
+    <a class="btn light" href="https://t.me/lyapina_art?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%3A%20" data-en-href="https://t.me/lyapina_art?text=Hello%21%20I%27d%20like%20to%20discuss%20a%20project%3A%20" data-en="Message me on Telegram">Написать в Telegram</a>
+    <ul class="soc">
+      <li><a href="https://t.me/lyapina_art">Telegram <span>@lyapina_art</span></a></li>
+      <li><a href="https://t.me/lyapina_studio"><span data-en="Studio channel">Канал студии</span> <span>t.me/lyapina_studio</span></a></li>
+      <li><a href="https://instagram.com/lyapina.studio">Instagram <span>@lyapina.studio</span></a></li>
+      <li><a href="https://vk.com/lyapina.studio"><span data-en="VK">ВКонтакте</span> <span>vk.com/lyapina.studio</span></a></li>
+    </ul>
+    <p class="where" data-en="Moscow and online. I reply within a day.">Москва и онлайн. Отвечаю в течение дня.</p>
   </div>
 </section>
 </main>
 
-<footer class="c-ink">
-  <div class="fig"><img src="img/6c87b83f.jpg" alt="Деталь объёмного свитера ручной вязки" width="896" height="1200" loading="lazy" style="object-position:30% 35%"></div>
-  <div class="right">
-    <div class="wm">lyapina.studio</div>
-    <nav aria-label="Разделы внизу">
-      <a href="#before">До и после</a>
-      <a href="#winter">Новый год</a>
-      <a href="#product">Предметка</a>
-      <a href="#work">Одежда</a>
-      <a href="#posters">Афиши</a>
-      <a href="#video">Видео</a>
-      <a href="#price">Цены</a>
-    </nav>
-    <div class="blocks">
-      <div><a href="https://t.me/lyapina_art">Telegram</a><a href="https://t.me/lyapina_studio">Канал</a></div>
-      <div><a href="https://instagram.com/lyapina.studio">Instagram</a><a href="https://vk.com/lyapina.studio">ВКонтакте</a></div>
-    </div>
-    <div class="legal">© 2026 Надежда Ляпина. Работы созданы с помощью нейросетей и доработаны вручную.</div>
-  </div>
+<footer class="foot">
+  <span>© 2026 <span data-en="Nadezhda Lyapina">Надежда Ляпина</span></span>
+  <span data-en="The works are made with neural networks and finished by hand.">Работы созданы с помощью нейросетей и доработаны вручную.</span>
 </footer>
 
-
+<dialog class="lb" aria-label="Просмотр работы" data-en-aria="Work viewer">
+  <button class="lb-x" type="button" aria-label="Закрыть" data-en-aria="Close">×</button>
+  <button class="lb-p" type="button" aria-label="Предыдущая" data-en-aria="Previous">←</button>
+  <figure><img alt=""><figcaption class="lab"><b></b><span></span></figcaption></figure>
+  <button class="lb-n" type="button" aria-label="Следующая" data-en-aria="Next">→</button>
+</dialog>
 <script>
 (function(){
-  var d=document.documentElement;
-  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('loaded')})});
-  setTimeout(function(){d.classList.add('loaded')},1200);
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){
-    var i=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):0;
-    el.style.transitionDelay=(Math.min(i,4)*75)+'ms';io.observe(el)});
-  // videos play only on screen
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.2});
-  document.querySelectorAll('video').forEach(function(v){if(reduce){v.removeAttribute('autoplay');v.pause();v.controls=true}else vo.observe(v)});
-  // before/after sliders
-  document.querySelectorAll('.ba').forEach(function(b){
+  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* language */
+  var RU={title:document.title};
+  var EN={title:'Nadezhda Lyapina — portfolio: AI photography, posters, AI video'};
+  var ATTR=[['enAlt','alt'],['enHref','href'],['enAria','aria-label']];
+  function setLang(l){
+    root.lang=l; document.title=l==='en'?EN.title:RU.title;
+    $('[data-en]').forEach(function(el){
+      if(el.dataset.ru===undefined) el.dataset.ru=el.innerHTML;
+      el.innerHTML=l==='en'?el.dataset.en:el.dataset.ru;
+    });
+    ATTR.forEach(function(a){
+      $('[data-'+a[0].replace(/[A-Z]/g,function(m){return '-'+m.toLowerCase()})+']').forEach(function(el){
+        var k='ru'+a[0].slice(2);
+        if(el.dataset[k]===undefined) el.dataset[k]=el.getAttribute(a[1])||'';
+        el.setAttribute(a[1],l==='en'?el.dataset[a[0]]:el.dataset[k]);
+      });
+    });
+    $('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'ru']);
+  var isRu=langs.some(function(x){return /^(ru|uk|be|kk)/i.test(x)});
+  if((saved||(isRu?'ru':'en'))==='en') setLang('en');
+  $('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+
+  /* videos play only while on screen */
+  var vids=$('video');
+  if(reduce){vids.forEach(function(v){v.controls=true})}
+  else{
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target; if(e.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){})} else v.pause();
+    })},{threshold:.35});
+    vids.forEach(function(v){vo.observe(v)});
+  }
+
+  /* film strip buttons and arrow keys */
+  var film=document.querySelector('.film');
+  function slide(d){film.scrollBy({left:d*Math.max(280,film.clientWidth*.7),behavior:reduce?'auto':'smooth'})}
+  document.querySelector('.fprev').addEventListener('click',function(){slide(-1)});
+  document.querySelector('.fnext').addEventListener('click',function(){slide(1)});
+  film.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){slide(1);e.preventDefault()}if(e.key==='ArrowLeft'){slide(-1);e.preventDefault()}});
+
+  /* before / after */
+  $('.ba').forEach(function(b){
     var r=b.querySelector('input');
-    function set(v){b.style.setProperty('--x',v+'%');r.value=v}
-    r.addEventListener('input',function(){set(r.value)});
-    var hint=true;
-    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&hint&&!reduce){hint=false;o.disconnect();
-      var t0=null;function step(t){if(!t0)t0=t;var k=(t-t0)/1600;if(k>1){set(50);return}set(50+Math.sin(k*Math.PI*2)*22);requestAnimationFrame(step)}requestAnimationFrame(step)}})},{threshold:.5}).observe(b);
+    r.addEventListener('input',function(){b.style.setProperty('--x',r.value+'%')});
   });
-  // picker
-  var T='https://t.me/lyapina_art?text=';
-  var D={
-    cloth:{i:['918f53e4','63139957','117d617c'],w:'Кадры одежды и предметка',p:'от 5 990 ₽',n:'5 кадров, 10 кадров стоят 9 990 ₽. Для бренда со своим ТЗ сначала делаю тестовый кадр.',b:'Написать про съёмку',m:'Здравствуйте! Нужны кадры одежды/товара. Бренд: , сколько кадров: '},
-    portrait:{t:1,i:['cozy','couple','snegurochka'],w:'Новогодний портрет',p:'1 490 ₽',n:'3 фото, 1 образ. Фотосессия на 10 фото и 2–3 образа стоит 3 490 ₽. Нужно 5–10 ваших фото. Заказы до 20 декабря.',b:'Заказать портрет',m:'Здравствуйте! Хочу новогодний портрет. Образ: '},
-    poster:{i:['1ccea6b8','754cb013','61c66151'],w:'Афиша, постер, обложка',p:'от 3 000 ₽',n:'Для фильма, сериала, лекции или события. Нужны тема, дата и место, фото героев, если есть.',b:'Написать про афишу',m:'Здравствуйте! Нужна афиша. Событие: , дата: '},
-    video:{v:1,i:['chasy','svechi','walk'],w:'AI-ролик',p:'от 3 000 ₽',n:'Оживление кадра стоит 3 000 ₽, рекламный ролик 15 с 8 000 ₽, 30 с с озвучкой 15 000 ₽.',b:'Написать про ролик',m:'Здравствуйте! Нужен AI-ролик. Для чего: , длительность: '},
-    smm:{i:['8685581a','120112ea','4a19f465'],w:'Визуалы для соцсетей',p:'по задаче',n:'Афиши, рубрики, праздничные посты в одном стиле. Считаю цену за пакет на месяц.',b:'Обсудить пакет',m:'Здравствуйте! Нужны визуалы для соцсетей. Бизнес: , сколько постов в месяц: '},
-    art:{i:['cb1599af','2966aef9','e045cf4d'],w:'Иллюстрация и персонажи',p:'от 3 000 ₽',n:'Персонажи, маскоты, карты, обложки. Один стиль на всю серию.',b:'Написать про иллюстрацию',m:'Здравствуйте! Нужна иллюстрация. Что: , сколько штук: '}
-  };
-  var res=document.querySelector('.result'),th=res.querySelector('.thumbs'),of=res.querySelector('.offer');
-  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
-    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
-    var o=D[c.dataset.k];
-    th.innerHTML=o.i.map(function(id){return '<div class="fig"><img src="'+(o.v?'video/':o.t?'img/p-':'img/')+id+'.jpg" alt="" width="540" height="720"></div>'}).join('');
-    of.querySelector('.what').textContent=o.w;of.querySelector('.price').textContent=o.p;of.querySelector('.note').textContent=o.n;
-    var b=of.querySelector('.btn');b.innerHTML=o.b+' <span class="ar">→</span>';b.href=T+encodeURIComponent(o.m);
-    res.classList.remove('swap');void res.offsetWidth;res.classList.add('swap');
+
+  /* product tabs */
+  $('.tab').forEach(function(tb){tb.addEventListener('click',function(){
+    $('.tab').forEach(function(x){x.setAttribute('aria-selected',x===tb)});
+    $('.tiles').forEach(function(p){p.hidden=p.dataset.k!==tb.dataset.k});
   })});
-  of.querySelector('.btn').href=T+encodeURIComponent(D.cloth.m);
+
+  /* lightbox */
+  var lb=document.querySelector('.lb'), li=lb.querySelector('img'), lt=lb.querySelector('b'), lm=lb.querySelector('.lab span'), set=[], cur=0;
+  function show(i){
+    cur=(i+set.length)%set.length; var im=set[cur], en=root.lang==='en';
+    li.src=im.currentSrc||im.src; li.alt=im.alt;
+    lt.textContent=en?im.dataset.tEn:im.dataset.t; lm.textContent=en?im.dataset.mEn:im.dataset.m;
+  }
+  $('.work .open').forEach(function(btn){btn.addEventListener('click',function(){
+    set=$('.work img').filter(function(im){return im.offsetParent!==null});
+    show(set.indexOf(btn.querySelector('img')));
+    if(lb.showModal) lb.showModal(); else lb.setAttribute('open','');
+  })});
+  lb.querySelector('.lb-x').addEventListener('click',function(){lb.close()});
+  lb.querySelector('.lb-p').addEventListener('click',function(){show(cur-1)});
+  lb.querySelector('.lb-n').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 })();
+
 </script>
 </body>
 </html>
