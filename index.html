@@ -77,7 +77,7 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:28px}
 .where{font-size:.9rem;color:var(--on-wall-2);max-width:22em}
 .plan{grid-column:1/-1;grid-row:3;margin-top:clamp(40px,6vw,88px);border-top:1px solid rgba(201,166,96,.55)}
-.plan ol{display:grid;grid-template-columns:repeat(6,1fr)}
+.plan ol{display:grid;grid-template-columns:repeat(7,1fr)}
 .plan a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;padding:16px 12px 4px 0;text-decoration:none;height:100%}
 .pn{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--gilt);grid-row:1/3}
 .pt{font-weight:500;line-height:1.25}
@@ -135,6 +135,13 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
 .film-nav{display:flex;gap:8px;margin-top:12px}
 .film-nav button{width:46px;height:46px;border:1px solid rgba(241,238,230,.35);border-radius:50%;font-size:1.1rem}
 .film-nav button:hover{background:var(--on-wall);color:var(--wall-deep)}
+
+/* websites */
+.site{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);align-items:end}
+.site a.shot{display:block}.site img{box-shadow:0 30px 44px -26px rgba(0,0,0,.6)}
+.site .desk{grid-column:1/9}.site .phone{grid-column:9/12}
+.site-t{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:28px}
+.site-t .lab{margin:0;max-width:44ch}
 
 /* paper sections */
 .paper{background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,140px) var(--m)}
@@ -220,6 +227,7 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
   .reel video{height:min(58vh,440px)}
   .price{grid-template-columns:1fr}
   .terms{grid-template-columns:1fr;gap:18px}
+  .site .desk{grid-column:1/-1}.site .phone{grid-column:6/13;margin-top:-10vw}
   .steps{grid-template-columns:1fr 1fr;row-gap:24px}
   .lb[open]{grid-template-columns:1fr}
   .lb figure{grid-column:1;padding:56px 14px 84px}
@@ -238,7 +246,7 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
 <header class="top">
   <a class="wm" href="#top">lyapina.studio</a>
   <nav class="links" aria-label="Разделы" data-en-aria="Sections">
-    <a href="#fashion" data-en="Works">Работы</a><a href="#price" data-en="Prices">Цены</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a>
+    <a href="#fashion" data-en="Works">Работы</a><a href="#sites" data-en="Websites">Сайты</a><a href="#price" data-en="Prices">Цены</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a>
   </nav>
   <div class="top-r">
     <div class="lang" role="group" aria-label="Язык / Language">
@@ -262,7 +270,7 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
       <p class="where" data-en="Moscow and online. I work in Russian and English.">Москва и онлайн. Работаю на русском и английском.</p>
     </div>
   </div>
-  <nav class="plan" aria-label="План экспозиции" data-en-aria="Exhibition plan"><ol><li><a href="#fashion"><span class="pn">1</span><span class="pt" data-en="Fashion">Одежда</span><span class="pc" data-en="2 works">2 работы</span></a></li><li><a href="#posters"><span class="pn">2</span><span class="pt" data-en="Posters and film">Афиши и кино</span><span class="pc" data-en="7 works">7 работ</span></a></li><li><a href="#product"><span class="pn">3</span><span class="pt" data-en="Product imagery">Предметная съёмка</span><span class="pc" data-en="41 works">41 работа</span></a></li><li><a href="#video"><span class="pn">4</span><span class="pt" data-en="AI video">AI-видео</span><span class="pc" data-en="14 works">14 работ</span></a></li><li><a href="#social"><span class="pn">5</span><span class="pt" data-en="Social media for business">Соцсети бизнеса</span><span class="pc" data-en="5 works">5 работ</span></a></li><li><a href="#illustration"><span class="pn">6</span><span class="pt" data-en="Illustration">Иллюстрация</span><span class="pc" data-en="14 works">14 работ</span></a></li></ol></nav>
+  <nav class="plan" aria-label="План экспозиции" data-en-aria="Exhibition plan"><ol><li><a href="#fashion"><span class="pn">1</span><span class="pt" data-en="Fashion">Одежда</span><span class="pc" data-en="2 works">2 работы</span></a></li><li><a href="#posters"><span class="pn">2</span><span class="pt" data-en="Posters and film">Афиши и кино</span><span class="pc" data-en="7 works">7 работ</span></a></li><li><a href="#product"><span class="pn">3</span><span class="pt" data-en="Product imagery">Предметная съёмка</span><span class="pc" data-en="41 works">41 работа</span></a></li><li><a href="#video"><span class="pn">4</span><span class="pt" data-en="AI video">AI-видео</span><span class="pc" data-en="14 works">14 работ</span></a></li><li><a href="#social"><span class="pn">5</span><span class="pt" data-en="Social media for business">Соцсети бизнеса</span><span class="pc" data-en="5 works">5 работ</span></a></li><li><a href="#illustration"><span class="pn">6</span><span class="pt" data-en="Illustration">Иллюстрация</span><span class="pc" data-en="14 works">14 работ</span></a></li><li><a href="#sites"><span class="pn">7</span><span class="pt" data-en="Websites">Сайты</span><span class="pc" data-en="1 work">1 работа</span></a></li></ol></nav>
 </section>
 
 <section class="hall " id="fashion">
@@ -351,6 +359,19 @@ html[lang=ru] .only-en,html[lang=en] .only-ru{display:none}
   <p class="hall-d" style="margin:clamp(40px,6vw,88px) 0 24px" data-en="Fairy-tale portraits in an art nouveau spirit: characters for books, games, cards and gifts.">Сказочные портреты в духе модерна: герои для книг, игр, открыток и подарков.</p><div class="row5 strip" style="grid-template-columns:repeat(4,1fr)"><figure class="work "><button class="open" type="button" aria-label="Открыть: Хозяин карусели" data-en-aria="Open: The carousel keeper"><img src="img/i-clockmaker.jpg" width="1045" height="1400" alt="Хозяин карусели" data-en-alt="The carousel keeper" loading="lazy" data-t="Хозяин карусели" data-t-en="The carousel keeper" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="The carousel keeper">Хозяин карусели</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Морозный принц" data-en-aria="Open: The frost prince"><img src="img/i-frost.jpg" width="1045" height="1400" alt="Морозный принц" data-en-alt="The frost prince" loading="lazy" data-t="Морозный принц" data-t-en="The frost prince" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="The frost prince">Морозный принц</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Первый снег" data-en-aria="Open: First snow"><img src="img/i-snow.jpg" width="1045" height="1400" alt="Первый снег" data-en-alt="First snow" loading="lazy" data-t="Первый снег" data-t-en="First snow" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="First snow">Первый снег</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Часовщик на ярмарке" data-en-aria="Open: The clockmaker at the fair"><img src="img/i-tophat.jpg" width="1045" height="1400" alt="Часовщик на ярмарке" data-en-alt="The clockmaker at the fair" loading="lazy" data-t="Часовщик на ярмарке" data-t-en="The clockmaker at the fair" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="The clockmaker at the fair">Часовщик на ярмарке</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Зимняя королева" data-en-aria="Open: The winter queen"><img src="img/i-winter.jpg" width="1045" height="1400" alt="Зимняя королева" data-en-alt="The winter queen" loading="lazy" data-t="Зимняя королева" data-t-en="The winter queen" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="The winter queen">Зимняя королева</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Серебряный" data-en-aria="Open: Silver"><img src="img/i-silver.jpg" width="1045" height="1400" alt="Серебряный" data-en-alt="Silver" loading="lazy" data-t="Серебряный" data-t-en="Silver" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="Silver">Серебряный</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Господин с моноклем" data-en-aria="Open: The gentleman with a monocle"><img src="img/i-monocle.jpg" width="1045" height="1400" alt="Господин с моноклем" data-en-alt="The gentleman with a monocle" loading="lazy" data-t="Господин с моноклем" data-t-en="The gentleman with a monocle" data-m="Сказочный портрет" data-m-en="Fairy-tale portrait"></button><figcaption class="lab"><b data-en="The gentleman with a monocle">Господин с моноклем</b><span data-en="Fairy-tale portrait">Сказочный портрет</span></figcaption></figure><figure class="work "><button class="open" type="button" aria-label="Открыть: Стеклянный снегирь" data-en-aria="Open: The glass bullfinch"><img src="img/i-robin.jpg" width="1045" height="1400" alt="Стеклянный снегирь" data-en-alt="The glass bullfinch" loading="lazy" data-t="Стеклянный снегирь" data-t-en="The glass bullfinch" data-m="Иллюстрация для открытки" data-m-en="Illustration for a card"></button><figcaption class="lab"><b data-en="The glass bullfinch">Стеклянный снегирь</b><span data-en="Illustration for a card">Иллюстрация для открытки</span></figcaption></figure></div>
 </section>
 
+<section class="hall dark" id="sites">
+  <header class="hall-head">
+    <p class="hall-n"><span data-en="Room 7">Зал 7</span></p>
+    <h2 data-en="Websites">Сайты</h2>
+    <p class="hall-d" data-en="One-page sites for small businesses: a customer sees the photos and prices, puts together an order and sends it to a messenger. I make the images too.">Одностраничные сайты для небольшого бизнеса: клиент видит фото и цены, собирает заказ и отправляет его в мессенджер. Картинки для сайта тоже делаю я.</p>
+  </header>
+  <div class="site">
+    <a class="shot desk" href="sites/vishnya/" target="_blank" rel="noopener"><img src="img/site-vishnya.jpg" width="1280" height="800" alt="Сайт кондитерской на компьютере: вишнёвый торт и кнопка «Выбрать десерт»" data-en-alt="Confectionery website on a computer: a cherry cake and an order button" loading="lazy"></a>
+    <a class="shot phone" href="sites/vishnya/" target="_blank" rel="noopener"><img src="img/site-vishnya-phone.jpg" width="780" height="1560" alt="Тот же сайт на телефоне: витрина десертов с ценами" data-en-alt="The same site on a phone: desserts with prices" loading="lazy"></a>
+    <div class="site-t"><p class="lab"><b data-en="“Cherry on Top” confectionery">Кондитерская «Вишня сверху»</b><span data-en="Concept: the business is fictional. The site is in Russian">Концепт, кондитерская вымышленная</span></p>
+    <a class="btn" href="sites/vishnya/" target="_blank" rel="noopener" data-en="Open the site">Открыть сайт</a></div>
+  </div>
+</section>
 <section class="paper" id="price">
   <header class="hall-head">
     <h2 data-en="Services and prices">Услуги и цены</h2>

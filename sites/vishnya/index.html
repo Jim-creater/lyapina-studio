@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кондитерская «Вишня сверху»</title>
+<meta name="description" content="Торты, бенто и клубника в шоколаде на заказ. Концепт сайта.">
+<meta property="og:title" content="Кондитерская «Вишня сверху», концепт сайта">
+<meta property="og:description" content="Витрина с ценами, корзина и заказ на одной странице.">
+<meta property="og:image" content="https://jim-creater.github.io/lyapina-studio/img/site-vishnya.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7dfdc;--pink:#dcaeaa;--cherry:#5b0c1c;--ink:#2d0a11;--pist:#d3e07c;--white:#fffaf8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Yeseva One',Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}p{margin:0}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,.btn{font:600 16px/1.2 'Golos Text',system-ui,sans-serif;min-height:48px;border:0;border-radius:24px;padding:14px 24px;background:var(--pist);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#e2ed98}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--cherry);color:var(--white);font-size:14px;text-align:center;padding:9px 16px}
+.hero{background:var(--pink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(720px,88vh)}
+.hero>div{padding:28px 32px 48px max(5vw,16px);display:flex;flex-direction:column}
+.logo{font:22px 'Yeseva One',Georgia,serif;text-decoration:none}
+.hero h1{font-size:clamp(38px,5.6vw,68px);margin:auto 0 20px;padding-top:40px}
+.hero p{max-width:30em;margin-bottom:28px;font-size:18px}.hero .btn{align-self:flex-start;margin-bottom:auto}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero>div{padding:20px 16px 24px}.hero h1{padding-top:28px;margin:0 0 14px}.hero p{margin-bottom:20px}.hero img{height:auto;aspect-ratio:1/1}}
+</style>
+<div class="top">Концепт сайта: кондитерская вымышленная, цены для примера</div>
+<header class="hero">
+<div><a class="logo" href="#top">Вишня сверху</a>
+<h1 id="top">Торты и десерты к вашему столу</h1>
+<p>Пеку на заказ, без витринных остатков. Выберите десерт, дату и способ доставки, а сумму посчитает корзина.</p>
+<a class="btn" href="#menu">Выбрать десерт</a></div>
+<img src="img/cake.jpg" alt="Розовый торт с вишней и шоколадным бисквитом" width="1100" height="1375">
+</header>
+<style>
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-top:36px}
+.menu article{display:flex;flex-direction:column}.menu img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.menu h3{font-size:24px;margin:16px 0 6px}.menu p{font-size:16px;margin-bottom:14px}
+.buy{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.buy b{font-size:20px;font-weight:600;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}.qty button{padding:0;width:44px;min-height:44px;border-radius:50%;font-size:20px}.qty span{min-width:28px;text-align:center;font-weight:600}
+@media(max-width:860px){.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:520px){.menu h3{font-size:20px}.menu p{font-size:15px}.buy button{width:100%;padding-inline:10px}.qty{width:100%;justify-content:space-between}.qty button{width:44px}}
+</style>
+<main>
+<section class="band" id="menu"><div class="in"><h2>Что можно заказать</h2><div class="menu" id="list"></div></div></section>
+<style>
+.order{background:var(--cherry);color:var(--white)}.order .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.order ul{list-style:none;padding:0;margin:24px 0}.order li,.sum{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #8d4150}.order li span:last-child{white-space:nowrap}
+.sum{border:0;font:32px 'Yeseva One',Georgia,serif}.free{color:var(--pist)}
+form{display:grid;gap:18px}label,legend{display:block;font-weight:500;margin-bottom:6px;padding:0}fieldset{border:0;padding:0;margin:0}
+input[type=date],textarea{width:100%;font:16px 'Golos Text',system-ui,sans-serif;min-height:48px;padding:12px 14px;border:0;border-radius:4px;background:var(--white);color:var(--ink)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick label{margin:0;border:2px solid #8d4150;border-radius:4px;padding:12px;min-height:48px;cursor:pointer}.pick label:has(:checked){border-color:var(--pist)}.pick input{accent-color:var(--pist);width:18px;height:18px;vertical-align:-3px;margin:0 6px 0 0}
+.order :focus-visible{outline-color:var(--pist)}#msg{min-height:1.5em}.note{font-size:15px;color:#f0cfd2}
+@media(max-width:760px){.order .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band order" id="order"><div class="in">
+<div><h2>Ваш заказ</h2><ul id="cart"></ul><div class="sum"><span>Итого</span><span id="total"></span></div><p id="free" class="free"></p></div>
+<form id="form">
+<div><label for="date">К какому дню</label><input type="date" id="date" required></div>
+<fieldset><legend>Как получить</legend><div class="pick"><label><input type="radio" name="way" id="way-d" checked>Доставка</label><label><input type="radio" name="way" id="way-s">Самовывоз</label></div></fieldset>
+<div><label for="wish">Пожелания</label><textarea id="wish" rows="3" placeholder="Надпись, аллергии, удобное время"></textarea></div>
+<button id="send">Скопировать заказ</button><p id="msg" role="status"></p>
+<p class="note">На настоящем сайте эта кнопка откроет Telegram кондитера с готовым текстом заказа.</p>
+</form></div></section>
+<style>
+.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.info b{display:block;font:400 34px/1.1 'Yeseva One',Georgia,serif;margin-bottom:8px}
+.faq{background:var(--pink)}.faq .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px 56px}dl{margin:0}dt{font-weight:600;font-size:19px}dd{margin:4px 0 24px}
+@media(max-width:700px){.info .in,.faq .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--white)}footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}footer p{max-width:36em}
+</style>
+<section class="band info"><div class="in">
+<div><b>За 2 дня</b><p>Столько нужно на торт. Десерты в стаканах и клубнику успею к завтрашнему дню.</p></div>
+<div><b>300 ₽</b><p>Доставка по городу. От 5 000 ₽ привезу бесплатно.</p></div>
+<div><b>50%</b><p>Предоплата, чтобы закупить продукты. Остальное при получении.</p></div>
+</div></section>
+<section class="band faq"><div class="in"><h2>Частые вопросы</h2><dl>
+<dt>Можно сделать надпись на торте?</dt><dd>Да, до 20 букв. Напишите текст в пожеланиях к заказу.</dd>
+<dt>Что с аллергенами?</dt><dd>На кухне есть орехи, молоко, яйца и пшеница, следы возможны в любом десерте. Об аллергии предупредите до оплаты.</dd>
+<dt>Сколько хранятся десерты?</dt><dd>Торты и бенто держите в холодильнике до 3 дней, клубнику в шоколаде съешьте в день доставки.</dd>
+</dl></div></section>
+</main>
+<footer class="band"><div class="in"><p>Это концепт. Такую страницу с вашими фото, ценами и кнопкой заказа делает Надя Ляпина, художница и искусствовед. Фотографии созданы нейросетью. <a href="../../">Другие работы</a></p><a class="btn" href="https://t.me/lyapina_art">Написать Наде в Telegram</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const goods=[
+['cake','Торт «Вишня и какао»','Шоколадный бисквит, вишня, сливочный крем. 1,8 кг, на 10–12 гостей',4900,2],
+['bento','Бенто-торт','Маленький торт на двоих в коробке с ложкой. 450 г',1700,2],
+['berry','Клубника в шоколаде','Девять ягод: тёмный, молочный и белый шоколад, фисташка',2100,1],
+['eclair','Четыре эклера','Фисташка, шоколад, малина и солёная карамель',1200,1],
+['trifle','Два трайфла','Бисквит, крем и вишнёвый конфитюр в стаканах',900,1],
+['choc','Шоколад с орехами','Фундук, миндаль, фисташка и сушёная вишня. 300 г',950,1]];
+let q={berry:1};
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const calc=()=>{const items=goods.filter(g=>q[g[0]]),sub=items.reduce((s,g)=>s+g[3]*q[g[0]],0),del=$('way-d').checked&&sub?(sub>=5000?0:300):0;return{items,sub,del,sum:sub+del}};
+const draw=()=>{
+$('list').innerHTML=goods.map(([id,t,d,p])=>`<article><img src="img/${id}.jpg" alt="${t}" loading="lazy" width="720" height="900"><h3>${t}</h3><p>${d}</p><div class="buy"><b>${rub(p)}</b>${q[id]?`<div class="qty"><button data-id="${id}" data-n="-1" aria-label="Убрать: ${t}">−</button><span>${q[id]}</span><button data-id="${id}" data-n="1" aria-label="Добавить: ${t}">+</button></div>`:`<button data-id="${id}" data-n="1">В заказ</button>`}</div></article>`).join('');sums()};
+const sums=()=>{const c=calc(),min=day(Math.max(1,...c.items.map(g=>g[4])));
+$('date').min=min;if(!$('date').value||$('date').value<min)$('date').value=min;
+$('cart').innerHTML=c.items.length?c.items.map(g=>`<li><span>${g[1]} × ${q[g[0]]}</span><span>${rub(g[3]*q[g[0]])}</span></li>`).join('')+`<li><span>${$('way-d').checked?'Доставка':'Самовывоз'}</span><span>${c.del?rub(c.del):'бесплатно'}</span></li>`:'<li>Пока пусто. Выберите десерт выше.</li>';
+$('total').textContent=rub(c.sum);$('free').textContent=c.del?`До бесплатной доставки ${rub(5000-c.sub)}`:'';$('send').disabled=!c.items.length;$('send').style.opacity=c.items.length?1:.5};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{id,n}=b.dataset;q[id]=Math.max(0,(q[id]||0)+ +n);draw();const t=$('list').querySelector(`[data-id=${id}][data-n="${n}"]`)||$('list').querySelector(`[data-id=${id}]`);t.focus({preventScroll:true});$('msg').textContent=''});
+$('form').addEventListener('change',sums);
+$('form').addEventListener('submit',async e=>{e.preventDefault();const c=calc(),w=$('wish').value.trim();
+const text=`Здравствуйте! Хочу заказать:\n${c.items.map(g=>`• ${g[1]} × ${q[g[0]]}`).join('\n')}\nДата: ${$('date').value.split('-').reverse().join('.')}\n${$('way-d').checked?'Доставка':'Самовывоз'}\nИтого: ${rub(c.sum)}${w?'\nПожелания: '+w:''}`;
+try{await navigator.clipboard.writeText(text);$('msg').textContent='Текст заказа скопирован.'}catch{$('msg').style.whiteSpace='pre-line';$('msg').textContent=text}});
+const h=window.claude?.hot;h?.snapshot?.(()=>({q,d:$('date').value,s:$('way-s').checked,w:$('wish').value}));
+const start=s=>{if(s?.q){q=s.q;$('date').value=s.d;$('way-s').checked=s.s;$('wish').value=s.w}draw()};
+h?.ready?h.ready(start):start();
+}
+</script>
+</body>
+</html>
