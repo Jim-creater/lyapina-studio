@@ -32,7 +32,7 @@
   function splitHeads() {
     if (reduce) return;
     $('.hall h2').forEach(function (h) {
-      if (h.closest('.about, .contact')) return;
+      if (h.closest('.about, .contact, .door, .alive')) return;
       h.innerHTML = '<span class="ln"><span>' + h.innerHTML + '</span></span>';
     });
   }
@@ -60,28 +60,11 @@
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-  /* ---------- plan: the room lends its wall colour and one picture ---------- */
-  var plan = one('.halls');
-  $('.halls a').forEach(function (a) {
-    function enter() {
-      var hall = document.getElementById(a.dataset.hall), s = getComputedStyle(hall);
-      plan.style.setProperty('--peek', s.backgroundColor);
-      plan.style.setProperty('--peek-on', s.color);
-      $('.peek img').forEach(function (im) { im.classList.toggle('on', im.dataset.hall === a.dataset.hall); });
-    }
-    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') enter(); });
-    a.addEventListener('focus', enter);
-  });
-  one('.halls ol').addEventListener('pointerleave', function () {
-    plan.style.removeProperty('--peek');
-    plan.style.removeProperty('--peek-on');
-  });
-
   /* ---------- entrances ---------- */
   if (!reduce) {
-    var groups = ['.halls li', '.hall-d', '.f-four .work', '.series-t > *', '.ba-item', '.note', '.frieze .work', '.tab', '.mosaic .work',
+    var groups = ['.hall-d', '.f-four .work', '.series-t > *', '.ba-item', '.note', '.frieze .work', '.tab', '.mosaic .work',
       '.film .reel', '.strip-head h3', '.boards .work', '.tier .work', '.manner-t > *', '.mascots-h', '.tariff h3', '.row', '.terms > div', '.order h3',
-      '.steps li', '.ask h3', '.faq details', '.about h2', '.about-t p', '.contact h2', '.contact-r > *', '.soc li'];
+      '.steps li', '.ask h3', '.faq details', '.about h2', '.about-t p', '.contact-r > *', '.soc li'];
     groups.forEach(function (g) {
       $(g).forEach(function (el) {
         var kin = Array.prototype.indexOf.call(el.parentNode.children, el);
@@ -159,12 +142,14 @@
     var i = Math.max(0, Math.min(frames.length - 1, Math.floor(-r.top / (r.height - innerHeight) * frames.length)));
     if (i === shown && near) return;
     near = true; shown = i;
+    one('.alive-stage').dispatchEvent(new CustomEvent('alive', { detail: i, bubbles: true }));
+    var painted = root.classList.contains('gl');
     $('.alive-list li').forEach(function (li, n) { li.classList.toggle('on', n === i); });
     frames.forEach(function (f, n) {
       f.classList.toggle('on', n <= i);
       f.setAttribute('aria-hidden', n !== i);
       var v = one('video', f);
-      if (n === i) { var p = v.play(); if (p && p.catch) p.catch(function () { /* poster stays */ }); } else v.pause();
+      if (n === i && !painted) { var p = v.play(); if (p && p.catch) p.catch(function () { /* poster stays */ }); } else v.pause();
     });
   }
 
@@ -244,6 +229,7 @@
       to.style.viewTransitionName = 'work';
       return to.decode ? to.decode().catch(function () { /* the picture shows as soon as it loads */ }) : null;
     });
+    t.ready.catch(function () { /* a quick second click skips the flight */ });
     function land() { to.style.viewTransitionName = ''; root.classList.remove('flying'); }
     t.finished.then(land, land);
   }

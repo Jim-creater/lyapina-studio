@@ -1,18 +1,14 @@
-/* The hero is a primed canvas. A brush lays a picture on it; the visitor's brush carries the next one.
-   Letters of the name act as masking fluid: paint never covers them. */
+/* A living canvas. A brush lays a picture on it; the visitor's brush carries the next one.
+   Letters act as masking fluid: paint never covers them.
+   The hero has a canvas of its own. The plan of the rooms and the opening wall of every room share a
+   second one, which hangs itself on whichever of them is on screen. */
 (function () {
-  var hero = document.querySelector('.hero');
-  var canvas = hero && hero.querySelector('.hero-canvas');
-  if (!canvas) return;
-
-  var gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: location.hash === '#export' });
-  if (!gl) { document.documentElement.classList.add('nogl'); return; }
-
   var root = document.documentElement;
   var bar = document.querySelector('.top');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MAX_PIXELS = 2.6e6;
   var IDLE_BEFORE_FINISH = 1100;
+  var BONE = [.925, .922, .906];
 
   /* ---------- shaders ---------- */
   var NOISE = [
@@ -81,7 +77,7 @@
   ].join('\n');
 
   var DISPLAY_FS = SURFACE + '\n' + [
-    'uniform vec3 ground,ink;',
+    'uniform vec3 ground,ink,over;',
     'float relief(vec2 p,out float cover,out float w,out float letter){',
     ' vec2 px=p*size; w=weave(px); vec4 s=texture(paint,p); float u=texture(under,p).a;',
     ' letter=texture(name,vec2(p.x,1.-p.y)).a; float free=taped(px);',
@@ -99,7 +95,7 @@
     ' col=pow(col,vec3(.94)); col*=1.-shade*smoothstep(.15,.9,dot(col,vec3(.3,.59,.11)));',
     ' vec3 raw=ground*(.975+.035*w);',
     ' float body=c*(1.-l);',
-    ' vec3 letters=mix(ink,ground,smoothstep(.2,.7,c));',
+    ' vec3 letters=mix(ink,over,smoothstep(.2,.7,c));',
     ' vec3 outc=mix(mix(raw,col,c),letters,l);',
     ' vec3 n=normalize(vec3(-g*mix(1.1,1.45,body),1.)); vec3 L=normalize(vec3(-.5,.62,.72));',
     ' float lit=dot(n,L)/L.z; float spec=pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),26.)*body;',
@@ -116,13 +112,17 @@
     '}'
   ].join('\n');
 
+  function easel(canvas) {
+  var gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: location.hash === '#export' });
+  if (!gl) return null;
+
   function program(vs, fs) {
     var p = gl.createProgram();
     [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (pair) {
       var s = gl.createShader(pair[0]);
       gl.shaderSource(s, pair[1]);
       gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { root.classList.add('nogl'); throw new Error(gl.getShaderInfoLog(s)); }
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
       gl.attachShader(p, s);
     });
     gl.linkProgram(p);
@@ -139,7 +139,7 @@
     bakeP = program(QUAD_VS, BAKE_FS);
   } catch (err) {
     console.warn('Canvas painting is unavailable:', err.message);
-    return;
+    return null;
   }
 
   var halfFloat = !!gl.getExtension('EXT_color_buffer_float') || !!gl.getExtension('EXT_color_buffer_half_float');
@@ -170,22 +170,18 @@
   var paint, under, spare, nameTex = texture(), W = 0, H = 0, ratio = 1, cssW = 0, cssH = 0;
 
   /* ---------- pictures ---------- */
-  var buttons = Array.prototype.slice.call(hero.querySelectorAll('.pot'));
-  var pictures = buttons.map(function (b) {
-    return {
-      img: b.dataset.img, video: reduce ? '' : b.dataset.video,
-      fx: +b.dataset.x, fy: +b.dataset.y, px: +b.dataset.px, py: +b.dataset.py,
-      face: (b.dataset.face || '0 0 0').split(' ').map(Number), shade: +(b.dataset.shade || 0), tex: null, w: 0, h: 0, el: null, ready: null
-    };
-  });
+  var wall = null, buttons = [], pictures = [], ground = BONE, ink = BONE, area = [0, 0, 1, 1], visit = 0;
+  function paintColour(css) { return css.match(/[\d.]+/g).slice(0, 3).map(function (n) { return n / 255; }); }
   var current = 0;
 
   function load(i) {
     var p = pictures[i];
     if (p.ready) return p.ready;
+    var mine = visit;
     p.ready = new Promise(function (done, fail) {
       var im = new Image();
       im.onload = function () {
+        if (mine !== visit) { fail(new Error('left the wall')); return; }
         p.tex = texture();
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
         p.w = im.naturalWidth; p.h = im.naturalHeight;
@@ -219,20 +215,22 @@
     var x = c.getContext('2d');
     x.scale(ratio, ratio);
     x.fillStyle = '#000';
-    var box = hero.getBoundingClientRect();
-    hero.querySelectorAll('h1 .word').forEach(function (el) {
-      var r = el.getBoundingClientRect(), s = getComputedStyle(el), size = parseFloat(s.fontSize);
+    var box = wall.getBoundingClientRect();
+    wall.querySelectorAll('.word').forEach(function (el) {
+      var r = el.getBoundingClientRect(), s = getComputedStyle(el);
       x.font = s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily;
       if ('letterSpacing' in x) x.letterSpacing = s.letterSpacing;
       x.textBaseline = 'alphabetic';
       var m = x.measureText(el.textContent);
       var asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+      x.globalAlpha = +(el.dataset.dim || 1);
       x.fillText(el.textContent, r.left - box.left, r.top - box.top + (r.height - (asc + desc)) / 2 + asc);
-      if (!size) return;
     });
     gl.bindTexture(gl.TEXTURE_2D, nameTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    var copy = hero.querySelector('.hero-copy').getBoundingClientRect(), pad = 26;
+    var tape = wall.querySelector('.hero-copy');
+    if (!tape) { safe = [-90, -90, -80, -80]; return; }
+    var copy = tape.getBoundingClientRect(), pad = 26;
     /* gl y runs upward; the tape reaches the canvas edges it is close to */
     var left = copy.left - box.left, right = copy.right - box.left;
     safe = [
@@ -242,10 +240,10 @@
     ];
   }
 
-  function resize() {
-    var r = hero.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+  function resize(fresh) {
+    var r = wall.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
     if (!w || !h) return false;
-    if (w === cssW && h === cssH) { drawName(); dirty = true; return false; }
+    if (!fresh && w === cssW && h === cssH) { drawName(); dirty = true; return false; }
     cssW = w; cssH = h;
     ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(MAX_PIXELS / (w * h)));
     W = canvas.width = Math.round(w * ratio);
@@ -256,12 +254,14 @@
     return true;
   }
 
+  /* the picture covers the painted part of the wall, not the bare part */
   function mapping(p) {
-    var a = p.w / p.h, box = cssW / cssH, zw, zh;
+    var a = p.w / p.h, box = cssW * area[2] / (cssH * area[3]), zw, zh;
     if (box > a) { zw = 1; zh = a / box; } else { zh = 1; zw = box / a; }
     var portrait = cssH > cssW;
     var fx = portrait ? p.px : p.fx, fy = portrait ? p.py : p.fy;
-    return [(1 - zw) * fx, (1 - zh) * fy, zw, zh];
+    var kx = zw / area[2], ky = zh / area[3];
+    return [(1 - zw) * fx - area[0] * kx, (1 - zh) * fy - area[1] * ky, kx, ky];
   }
 
   /* ---------- brush ---------- */
@@ -313,25 +313,28 @@
   /* ---------- the painter's own strokes ---------- */
   var queue = [], clock = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  function plan(quick) {
-    var tall = cssH > cssW, w = cssW, h = cssH, strokes = [], rows = tall ? 9 : 7, i;
+  function plan(pace) {
+    var tall = cssH > cssW, x0 = area[0] * cssW, y0 = area[1] * cssH, w = area[2] * cssW, h = area[3] * cssH;
+    var hero = wall.dataset.canvas === 'hero', strokes = [], rows = tall ? 9 : 7, i;
     var brush = h / rows * 1.55, order = [];
     for (i = 0; i < rows; i++) order.push(i);
     order.sort(function (a, b) { return (a * 3 % rows) - (b * 3 % rows); });
     order.forEach(function (row, n) {
-      var y = (row + .5) / rows * h, left = tall ? rnd(-.06, .1) * w : (.1 + .1 * Math.abs(row / rows - .45) + rnd(-.07, .1)) * w;
-      var right = tall ? rnd(.94, 1.08) * w : rnd(.985, 1.1) * w, tilt = rnd(-.1, .05) * h, flip = n % 2;
+      var y = (row + .5) / rows * h, bare = hero && !tall ? .1 + .1 * Math.abs(row / rows - .45) + rnd(-.07, .1) : rnd(-.06, area[0] ? .12 : .05);
+      var left = bare * w, right = tall ? rnd(.94, 1.08) * w : rnd(.985, 1.1) * w, tilt = rnd(-.1, .05) * h, flip = n % 2;
       var a = [left, y - tilt / 2], b = [right, y + tilt / 2];
       strokes.push({ a: flip ? b : a, b: flip ? a : b, bow: rnd(-.07, .07) * h, w: brush * rnd(.9, 1.15), t: n * 210, d: rnd(620, 820), dry: .62 });
     });
     /* crossing strokes give the surface its weight and leave a few loose ends on the bare side */
     var cross = tall ? 5 : 7;
     for (i = 0; i < cross; i++) {
-      var cx = (tall ? rnd(.1, .9) : .3 + .68 * (i + rnd(.1, .9)) / cross) * w, cy = rnd(.3, .7) * h, len = h * rnd(.3, .5);
+      var cx = (tall ? rnd(.1, .9) : (hero ? .3 : .06) + (hero ? .68 : .9) * (i + rnd(.1, .9)) / cross) * w, cy = rnd(.3, .7) * h, len = h * rnd(.3, .5);
       strokes.push({ a: [cx + len * .35, cy - len], b: [cx - len * .35, cy + len], bow: rnd(-.05, .05) * w, w: brush * rnd(.42, .7), t: 700 + i * 190, d: rnd(480, 640), dry: .8 });
     }
-    var speed = quick ? .8 : 1;
-    strokes.forEach(function (s) { s.t *= speed; s.d *= speed; s.brush = new Brush(s.w); s.p = 0; });
+    strokes.forEach(function (s) {
+      s.a[0] += x0; s.b[0] += x0; s.a[1] += y0; s.b[1] += y0;
+      s.t *= pace; s.d *= pace; s.brush = new Brush(s.w); s.p = 0;
+    });
     return strokes;
   }
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -346,7 +349,7 @@
   }
 
   /* ---------- state ---------- */
-  var dirty = true, seen = true, state = 'wait', idle = 0, hand = null, ghost = null;
+  var dirty = true, seen = false, state = 'wait', idle = 0, hand = null, ghost = null;
 
   function mark() {
     buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', i === current); });
@@ -367,11 +370,12 @@
     if (u.smear) gl.uniform1f(u.smear, .011);
     if (u.thread) gl.uniform1f(u.thread, Math.max(4.2, 3.6 * ratio));
     if (u.safe) gl.uniform4fv(u.safe, safe);
-    if (u.band) gl.uniform1f(u.band, bar.offsetHeight * ratio);
+    if (u.band) gl.uniform1f(u.band, wall.dataset.canvas === 'hero' ? bar.offsetHeight * ratio : -90);
     if (u.shade) gl.uniform1f(u.shade, pic.shade);
     if (u.face) gl.uniform4f(u.face, pic.face[0], pic.face[1], pic.face[2], pic.h / pic.w);
-    if (u.ground) gl.uniform3f(u.ground, .925, .922, .906);
-    if (u.ink) gl.uniform3f(u.ink, .055, .137, .122);
+    if (u.ground) gl.uniform3fv(u.ground, ground);
+    if (u.ink) gl.uniform3fv(u.ink, ink);
+    if (u.over) gl.uniform3fv(u.over, BONE);
     gl.bindVertexArray(null);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -387,24 +391,28 @@
       gl.colorMask(true, true, true, true);
       rest(current);
     }
-    current = next; queue = []; hand = null; mark(); wake(current);
+    current = wanted = next; queue = []; hand = null; mark(); wake(current);
   }
-  function finish(quick) { queue = plan(quick); clock = performance.now(); state = 'auto'; }
+  function finish(pace) { queue = plan(pace); clock = performance.now(); state = 'auto'; }
   function flat() {
-    plan(true).forEach(function (s) { advance(s, 1); });
+    plan(1).forEach(function (s) { advance(s, 1); });
     queue = []; state = 'done'; dirty = true;
   }
-  function show(i) {
+  var wanted = 0;
+  function show(i, pace) {
+    var mine = visit;
+    wanted = i;
     load(i).then(function () {
+      if (mine !== visit || wanted !== i) return;
       begin(i);
-      if (reduce) flat(); else finish(true);
-    }).catch(function () { console.warn('Picture did not load:', pictures[i].img); });
+      if (reduce) flat(); else finish(pace || .8);
+    }).catch(function () { if (mine === visit) console.warn('Picture did not load:', pictures[i].img); });
   }
   function following() { return (current + 1) % pictures.length; }
 
   function frame(now) {
     requestAnimationFrame(frame);
-    if (!seen || !pictures[current].tex) return;
+    if (!seen || !wall || !pictures[current] || !pictures[current].tex) return;
     if (state === 'auto') {
       var busy = false;
       queue.forEach(function (s) {
@@ -413,7 +421,7 @@
         if (s.p < 1) advance(s, ease(Math.min(1, t)));
         if (s.p < 1) busy = true;
       });
-      if (!busy) { state = 'done'; load(following()); }
+      if (!busy) { state = 'done'; load(following()).catch(function () { /* the wall was left */ }); }
     }
     if (ghost) {
       ghost.t += .12;
@@ -423,7 +431,7 @@
       lay(ghost.brush, out);
       if (ghost.t >= 1) ghost = null;
     }
-    if (state === 'hand' && now - idle > IDLE_BEFORE_FINISH) finish(true);
+    if (state === 'hand' && now - idle > IDLE_BEFORE_FINISH) finish(.8);
     var el = pictures[current].el;
     if (el && el.readyState >= 2 && !el.paused && el.currentTime !== el.shown) {
       el.shown = el.currentTime;
@@ -437,7 +445,7 @@
   /* ---------- the visitor's brush ---------- */
   function spot(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   canvas.addEventListener('pointermove', function (e) {
-    if (reduce || (state !== 'done' && state !== 'hand')) return;
+    if (reduce || pictures.length < 2 || (state !== 'done' && state !== 'hand')) return;
     if (e.pointerType === 'touch' && !e.isPrimary) return;
     var p = spot(e);
     if (state === 'done') {
@@ -449,7 +457,6 @@
       state = 'hand';
       hand = { brush: new Brush(Math.max(74, Math.min(cssW, cssH) * .17)), x: from[0], y: from[1] };
       hand.brush.to(from[0], from[1], .1, []);
-      hero.classList.add('touched');
     }
     if (!hand) hand = { brush: new Brush(Math.max(74, Math.min(cssW, cssH) * .17)), x: p[0], y: p[1] };
     var out = [], ox = hand.x, oy = hand.y;
@@ -466,30 +473,145 @@
   canvas.addEventListener('pointerleave', lift);
   canvas.addEventListener('pointercancel', lift);
   canvas.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') lift(); });
-  canvas.addEventListener('click', function () { if (state === 'done') show(following()); });
-  buttons.forEach(function (b, i) { b.addEventListener('click', function () { if (i !== current || state === 'done') show(i); }); });
+  canvas.addEventListener('click', function () { if (state === 'done' && pictures.length > 1) show(following()); });
 
-  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); root.classList.remove('gl'); seen = false; });
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!wall) return; if (wall.dataset.canvas === 'hero') root.classList.remove('gl'); wall.classList.remove('live'); wall = null; seen = false; });
 
-  new IntersectionObserver(function (es) {
-    seen = es[0].isIntersecting;
-    if (seen) { dirty = true; wake(current); } else rest(current);
-  }).observe(hero);
-
-  var timer;
-  function relayout() {
+  var timer, sizes = new ResizeObserver(function () {
     clearTimeout(timer);
-    timer = setTimeout(function () { if (resize() && pictures[current].tex) flat(); }, 160);
-  }
-  new ResizeObserver(relayout).observe(hero);
-  document.addEventListener('langchange', function () { drawName(); dirty = true; });
+    timer = setTimeout(function () { if (wall && resize() && pictures[current].tex && state !== 'wait') flat(); }, 160);
+  });
+  document.addEventListener('langchange', function () { if (wall) { drawName(); dirty = true; } });
 
+  /* ---------- hanging the canvas on a wall and taking it down ---------- */
+  function leave() {
+    if (!wall) return;
+    visit++;
+    pictures.forEach(function (p) { if (p.el) { p.el.pause(); p.el.removeAttribute('src'); p.el.load(); } if (p.tex) gl.deleteTexture(p.tex); });
+    sizes.disconnect();
+    wall.classList.remove('live');
+    wall = null; pictures = []; seen = false; queue = []; hand = ghost = null; state = 'wait';
+  }
+  function hang(el, first) {
+    leave();
+    wall = el;
+    buttons = Array.prototype.slice.call(el.querySelectorAll('.pot'));
+    var list = buttons.length ? buttons.map(function (b) { return b.dataset; }) : JSON.parse(el.dataset.pics);
+    pictures = list.map(function (d) {
+      return {
+        img: d.img, video: reduce ? '' : d.video, fx: +d.x, fy: +d.y, px: +d.px, py: +d.py,
+        face: (d.face || '0 0 0').split(' ').map(Number), shade: +(d.shade || 0), tex: null, w: 0, h: 0, el: null, ready: null
+      };
+    });
+    area = (el.dataset[innerHeight > innerWidth ? 'areaTall' : 'area'] || '0 0 1 1').split(' ').map(Number);
+    var s = getComputedStyle(el);
+    ground = paintColour(s.backgroundColor); ink = paintColour(s.color);
+    current = wanted = first || 0;
+    if (canvas.parentNode !== el) el.insertBefore(canvas, el.firstChild);
+    var mine = visit;
+    return load(current).then(function () {
+      if (mine !== visit) return;
+      resize(true);
+      sizes.observe(el);
+      begin(current);
+      draw(displayP);
+      el.classList.add('live');
+      seen = true;
+    });
+  }
+  requestAnimationFrame(frame);
+  return {
+    hang: hang, leave: leave, show: show,
+    paint: function (pace) { if (state === 'wait') { if (reduce) flat(); else finish(pace || 1); } },
+    look: function (on) { if (!wall) return; seen = on && wall.classList.contains('live'); if (seen) { dirty = true; wake(current); } else rest(current); },
+    letters: function () { if (wall && W) { drawName(); dirty = true; } },
+    busyWith: function (i) { return wanted === i; },
+    is: function (el) { return wall === el; }
+  };
+  }
+
+  /* ---------- the hero ---------- */
+  var hero = document.querySelector('.hero');
   var fonts = document.fonts ? document.fonts.load('100px Oranienbaum', 'Надежда Nadezhda') : Promise.resolve();
-  Promise.all([load(0), fonts]).then(function () {
-    resize();
+  var first = easel(hero.querySelector('.hero-canvas'));
+  if (!first) {
+    /* no WebGL: the same works hang as plain pictures */
+    root.classList.add('nogl');
+    document.querySelectorAll('[data-canvas]:not(.hero):not(.alive-stage)').forEach(function (el) {
+      var p = JSON.parse(el.dataset.pics)[+(el.dataset.now || 0)], im = new Image();
+      im.className = 'wall-still'; im.alt = ''; im.loading = 'lazy'; im.src = p.img;
+      im.style.objectPosition = p.x * 100 + '% ' + p.y * 100 + '%';
+      el.insertBefore(im, el.firstChild);
+    });
+    return;
+  }
+  hero.querySelectorAll('.pot').forEach(function (b, i) { b.addEventListener('click', function () { first.show(i); }); });
+  fonts.then(function () { return first.hang(hero); }).then(function () {
     root.classList.add('gl');
-    mark();
-    if (reduce) { begin(0); flat(); } else { begin(0); finish(false); }
-    requestAnimationFrame(frame);
+    first.paint(1);
+    new IntersectionObserver(function (es) { first.look(es[0].isIntersecting); }).observe(hero);
   }).catch(function (err) { console.warn('Hero stays static:', err); });
+
+  /* ---------- every other wall ---------- */
+  var walls = Array.prototype.slice.call(document.querySelectorAll('[data-canvas]:not(.hero)'));
+  var second = null, chosen = null;
+  function hangOn(el) {
+    if (!second) {
+      var c = document.createElement('canvas');
+      c.className = 'wall-canvas'; c.setAttribute('aria-hidden', 'true');
+      second = easel(c);
+      if (!second) { walls = []; return; }
+    }
+    chosen = el; el.painted = false;
+    second.hang(el, +(el.dataset.now || 0)).then(function () { step(el); }).catch(function () { /* scrolled past before it loaded */ });
+  }
+  /* the brush starts when the visitor can see it start */
+  function step(el) {
+    if (el !== chosen || el.painted || !el.classList.contains('live')) return;
+    if (el.share > .3 || reduce) { el.painted = true; second.paint(+(el.dataset.pace || .75)); }
+  }
+  function choose() {
+    var best = null;
+    walls.forEach(function (el) { if (el.share > .01 && (!best || el.share > best.share)) best = el; });
+    if (second && chosen) second.look(chosen.share > 0);
+    if (!best) return;
+    if (best !== chosen && (!chosen || best.share > (chosen.share || 0))) hangOn(best);
+    else step(best);
+  }
+  var steps = [0, .02, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1];
+  var eye = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.share = e.isIntersecting ? e.intersectionRect.height / innerHeight : 0; });
+    choose();
+  }, { threshold: steps });
+  /* the second canvas is built after the first has had its moment */
+  fonts.then(function () { setTimeout(function () { walls.forEach(function (w) { eye.observe(w); }); }, 700); });
+
+  /* ---------- plan of the rooms: the wall is repainted with the room under the pointer ---------- */
+  var plan = document.querySelector('.halls'), wait;
+  Array.prototype.forEach.call(plan.querySelectorAll('a'), function (a) {
+    function enter() {
+      plan.querySelectorAll('.word').forEach(function (w) { w.dataset.dim = a.contains(w) ? 1 : .46; });
+      if (!second || !second.is(plan)) return;
+      second.letters();
+      var i = +a.dataset.n;
+      plan.painted = true;
+      if (!second.busyWith(i)) second.show(i, .42);
+    }
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(enter, 80); } });
+    a.addEventListener('focus', enter);
+  });
+  function calm() {
+    clearTimeout(wait);
+    plan.querySelectorAll('.word').forEach(function (w) { delete w.dataset.dim; });
+    if (second && second.is(plan)) second.letters();
+  }
+  plan.addEventListener('pointerleave', calm);
+  plan.addEventListener('focusout', function (e) { if (!plan.contains(e.relatedTarget)) calm(); });
+
+  /* ---------- paintings come alive: scrolling chooses the picture ---------- */
+  document.addEventListener('alive', function (e) {
+    var stage = e.target;
+    stage.dataset.now = e.detail;
+    if (second && second.is(stage) && stage.painted && !second.busyWith(e.detail)) second.show(e.detail, .5);
+  });
 })();
