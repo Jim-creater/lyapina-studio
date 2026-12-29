@@ -80,7 +80,7 @@
   /* ---------- entrances ---------- */
   if (!reduce) {
     var groups = ['.halls li', '.hall-d', '.f-four .work', '.series-t > *', '.ba-item', '.note', '.frieze .work', '.tab', '.mosaic .work',
-      '.film .reel', '.strip-head h3', '.boards .work', '.tier .work', '.site-t', '.sites .phone', '.tariff h3', '.row', '.terms > div', '.order h3',
+      '.film .reel', '.strip-head h3', '.boards .work', '.tier .work', '.manner-t > *', '.mascots-h', '.tariff h3', '.row', '.terms > div', '.order h3',
       '.steps li', '.ask h3', '.faq details', '.about h2', '.about-t p', '.contact h2', '.contact-r > *', '.soc li'];
     groups.forEach(function (g) {
       $(g).forEach(function (el) {
@@ -97,16 +97,58 @@
 
   /* ---------- clips play only while on screen ---------- */
   var clips = $('video');
-  if (reduce) clips.forEach(function (v) { v.controls = true; });
+  var wide = matchMedia('(min-width: 721px)');
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () { /* poster stays */ }); }
+  if (reduce) clips.forEach(function (v) { if (!v.closest('.sitelist')) v.controls = true; });
   else {
     var watch = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { /* poster stays */ }); } else v.pause();
+        v.near = e.isIntersecting;
+        if (v.near && !(wide.matches && v.closest('.sitelist li:not(.on)'))) play(v); else v.pause();
       });
     }, { threshold: .3 });
     clips.forEach(function (v) { if (!v.closest('.alive')) watch.observe(v); });
   }
+
+  /* ---------- one canvas painted over by the next: still lifes and websites ---------- */
+  var coat = 0;
+  function paintOver(from, to, layer) {
+    if (from === to) return;
+    from.classList.remove('on');
+    /* the old picture stays underneath until the stroke has covered it */
+    var old = layer(from), top = layer(to);
+    old.style.webkitMaskPosition = old.style.maskPosition = '0 0';
+    top.style.webkitMaskPosition = top.style.maskPosition = '';
+    top.style.zIndex = ++coat;
+    top.getBoundingClientRect();
+    to.classList.add('on');
+  }
+  function same(x) { return x; }
+  function shotOf(li) { return one('.shot', li); }
+
+  var stills = $('.manner-stage img'), hands = $('.manner button');
+  hands.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      paintOver(one('.manner-stage .on'), stills[i], same);
+      hands.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    });
+  });
+
+  var wait = 0;
+  $('.sitelist li').forEach(function (li) {
+    function enter() {
+      var now = one('.sitelist .on');
+      if (!wide.matches || now === li) return;
+      paintOver(now, li, shotOf);
+      one('video', now).pause();
+      if (!reduce && one('video', li).near) play(one('video', li));
+    }
+    var a = one('a', li);
+    one('.wt', li).addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(enter, 90); } });
+    one('.wt', li).addEventListener('pointerleave', function () { clearTimeout(wait); });
+    a.addEventListener('focus', enter);
+  });
 
   /* ---------- paintings come alive: scroll repaints one frame ---------- */
   var alive = one('.alive'), frames = $('.canvas', alive), shown = -1, near = false;
@@ -192,17 +234,35 @@
     lb.style.setProperty('--lb', s.backgroundColor);
     lb.style.color = s.color;
   }
+  function fly(from, to, change) {
+    if (reduce || !document.startViewTransition || !from) { change(); return; }
+    root.classList.add('flying');
+    from.style.viewTransitionName = 'work';
+    var t = document.startViewTransition(function () {
+      from.style.viewTransitionName = '';
+      change();
+      to.style.viewTransitionName = 'work';
+      return to.decode ? to.decode().catch(function () { /* the picture shows as soon as it loads */ }) : null;
+    });
+    function land() { to.style.viewTransitionName = ''; root.classList.remove('flying'); }
+    t.finished.then(land, land);
+  }
+  function leave() {
+    var im = set[cur], r = im.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) fly(li, im, function () { lb.close(); }); else lb.close();
+  }
   $('.work .open').forEach(function (btn) {
     btn.addEventListener('click', function () {
       set = $('.work img').filter(function (im) { return im.offsetParent !== null; });
       show(set.indexOf(one('img', btn)));
-      if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+      fly(one('img', btn), li, function () { if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); });
     });
   });
-  one('.lb-x').addEventListener('click', function () { lb.close(); });
+  one('.lb-x').addEventListener('click', leave);
+  lb.addEventListener('cancel', function (e) { e.preventDefault(); leave(); });
   one('.lb-p').addEventListener('click', function () { show(cur - 1); });
   one('.lb-n').addEventListener('click', function () { show(cur + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') leave(); });
   lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
 
   onScroll();
