@@ -195,7 +195,7 @@ html:not(.gl) .pots { display: none; }
 .js .alive h3 { position: absolute; z-index: 2; left: calc(var(--m) - .03em); top: clamp(72px, 11vh, 120px); padding: 0; width: min-content; font-size: min(13vw, 25vh); line-height: .9; letter-spacing: -.025em; }
 .js .alive-frame { position: absolute; display: block; top: 0; bottom: 0; right: clamp(0px, 5vw, 96px); width: min(56.25svh, 46vw); }
 .alive-list { display: none; }
-.js .alive-list { position: absolute; display: grid; gap: .35em; left: var(--m); bottom: clamp(28px, 5vh, 56px); width: 44vw; }
+.js .alive-list { position: absolute; display: grid; grid-auto-rows: 1fr; gap: .35em; left: var(--m); bottom: clamp(28px, 5vh, 56px); width: 44vw; }
 .alive-list li { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); align-items: baseline; opacity: .5; transition: opacity 500ms ease; }
 .alive-list b { font: 400 clamp(1.25rem, 2vw, 2rem)/1.15 var(--serif); }
 .alive-list span { font-size: var(--small); line-height: 1.35; opacity: 0; transition: opacity 500ms ease; }
@@ -209,7 +209,7 @@ html:not(.gl) .pots { display: none; }
 .reel { flex: 0 0 auto; scroll-snap-align: start; }
 .film .reel video { height: clamp(380px, 66vh, 680px); width: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .film .wide video { aspect-ratio: 16 / 9; }
-.film .lab { max-width: 26em; }
+.film .lab { width: 0; min-width: 100%; } /* the caption wraps to the clip, never widens it */
 .reel .screen { position: relative; }
 .sound { position: absolute; left: 0; bottom: 0; min-height: 44px; padding: 0 1em; background: var(--bone); color: var(--ink); font-size: var(--small); transition: background-color var(--hover) ease; }
 .sound[aria-pressed=false] .off, .sound[aria-pressed=true] .on { display: none; }
