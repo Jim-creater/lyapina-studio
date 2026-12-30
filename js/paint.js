@@ -578,7 +578,12 @@
   /* the brush starts when the visitor can see it start */
   function step(el) {
     if (el !== chosen || el.painted || !el.classList.contains('live')) return;
-    if (el.share > .3 || reduce) { el.painted = true; second.paint(+(el.dataset.pace || .75)); }
+    if (el.share > .3 || reduce) {
+      el.painted = true;
+      /* the visitor may have moved to another line while the first picture was loading */
+      var now = +(el.dataset.now || 0);
+      if (second.busyWith(now)) second.paint(+(el.dataset.pace || .75)); else second.show(now, .5);
+    }
   }
   function choose() {
     var best = null;
