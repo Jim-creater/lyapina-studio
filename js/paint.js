@@ -188,6 +188,7 @@
         done(p);
       };
       im.onerror = fail;
+      im.fetchPriority = 'high'; /* ahead of the video covers further down the page */
       im.src = p.img;
     });
     return p.ready;
