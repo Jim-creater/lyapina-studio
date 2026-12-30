@@ -530,6 +530,16 @@
   };
   }
 
+  /* a wall that shows plain pictures instead of paint */
+  function still(el) {
+    var list = JSON.parse(el.dataset.pics), im = new Image();
+    function put(i) { im.src = list[i].img; im.style.objectPosition = list[i].x * 100 + '% ' + list[i].y * 100 + '%'; }
+    im.className = 'wall-still'; im.alt = ''; im.loading = 'lazy';
+    put(+(el.dataset.now || 0));
+    el.insertBefore(im, el.firstChild);
+    el.addEventListener('alive', function (e) { el.dataset.now = e.detail; put(e.detail); });
+  }
+
   /* ---------- the hero ---------- */
   var hero = document.querySelector('.hero');
   var fonts = document.fonts ? document.fonts.load('100px Oranienbaum', 'Надежда Nadezhda') : Promise.resolve();
@@ -537,12 +547,7 @@
   if (!first) {
     /* no WebGL: the same works hang as plain pictures */
     root.classList.add('nogl');
-    document.querySelectorAll('[data-canvas]:not(.hero):not(.alive-stage)').forEach(function (el) {
-      var p = JSON.parse(el.dataset.pics)[+(el.dataset.now || 0)], im = new Image();
-      im.className = 'wall-still'; im.alt = ''; im.loading = 'lazy'; im.src = p.img;
-      im.style.objectPosition = p.x * 100 + '% ' + p.y * 100 + '%';
-      el.insertBefore(im, el.firstChild);
-    });
+    document.querySelectorAll('[data-canvas]:not(.hero):not(.alive-stage)').forEach(still);
     return;
   }
   hero.querySelectorAll('.pot').forEach(function (b, i) { b.addEventListener('click', function () { first.show(i); }); });
@@ -554,6 +559,10 @@
 
   /* ---------- every other wall ---------- */
   var walls = Array.prototype.slice.call(document.querySelectorAll('[data-canvas]:not(.hero)'));
+  if (reduce) {
+    /* visitors who asked for less motion get plain pictures beside the prices */
+    walls = walls.filter(function (w) { if (w.dataset.canvas !== 'cost') return true; still(w); return false; });
+  }
   var second = null, chosen = null;
   function hangOn(el) {
     if (!second) {

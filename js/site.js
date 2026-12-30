@@ -57,6 +57,7 @@
     bar.style.setProperty('--wall', s.backgroundColor);
     bar.style.setProperty('--on', s.color);
     living();
+    reading();
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
@@ -152,6 +153,35 @@
       if (n === i && !painted) { var p = v.play(); if (p && p.catch) p.catch(function () { /* poster stays */ }); } else v.pause();
     });
   }
+
+  /* ---------- prices: the canvas is repainted with what the line under the eye or the pointer buys ---------- */
+  var cost = one('.cost'), stage = one('.cost-stage'), lines = $('.row', cost), line = null, turn = 0;
+  function pickLine(r) {
+    if (r === line) return;
+    line = r;
+    lines.forEach(function (x) { x.classList.toggle('on', x === r); });
+    clearTimeout(turn);
+    turn = setTimeout(function () { stage.dispatchEvent(new CustomEvent('alive', { detail: +r.dataset.n, bubbles: true })); }, 140);
+  }
+  function reading() {
+    var c = cost.getBoundingClientRect();
+    if (c.top > innerHeight || c.bottom < 0) return;
+    var s = stage.getBoundingClientRect(), beside = s.width < innerWidth * .8, best = null, far = 1e9;
+    if (beside && fine.matches && one('.cost-list').matches(':hover')) return;
+    var eye = beside ? innerHeight * .46 : s.bottom + (innerHeight - s.bottom) * .3;
+    lines.forEach(function (r) {
+      if (!r.offsetParent) return;
+      var b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - eye);
+      if (d < far) { far = d; best = r; }
+    });
+    if (best) pickLine(best);
+  }
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  lines.forEach(function (r) {
+    r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pickLine(r); });
+    one('a', r).addEventListener('focus', function () { pickLine(r); });
+  });
+  document.addEventListener('langchange', reading);
 
   /* one clip with sound at a time; it starts over so the speech is heard from the beginning */
   function setSound(b, on) {
